@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>زادي لاند | ZADI LAND - للدهشة أبواب... وللبهجة حكايات</title>
+  <meta name="description" content="مهرجان العيد التفاعلي التعليمي من مجلة ملتقى زادي" />
+  <!-- Google Fonts: Cairo & Amiri for elegant Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      --turquoise: #55CFC5;
+      --pink: #F58DB5;
+      --yellow: #FFDB65;
+      --sky: #83C9F5;
+      --lavender: #B8A0ED;
+      --apricot: #FFAA80;
+      --ivory: #FFF4DC;
+      --gold: #E4BD70;
+      --green: #8ACB79;
+      --petrol: #355B60;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--petrol);
+      background-color: #e9f6f5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-diwani {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+    }
+
+    /* 3D Joyful Button Styles */
+    .btn-3d {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-turquoise {
+      background: linear-gradient(135deg, #67dcd2 0%, #44bdb3 100%);
+      color: #ffffff;
+      border: 2px solid #E4BD70;
+      box-shadow: 0 5px 0 #2f968e, 0 10px 20px rgba(53, 91, 96, 0.2);
+    }
+    .btn-turquoise:active:not(:disabled) {
+      box-shadow: 0 2px 0 #2f968e, 0 4px 10px rgba(53, 91, 96, 0.18);
+    }
+    .btn-pink {
+      background: linear-gradient(135deg, #fa9ec2 0%, #e577a2 100%);
+      color: #ffffff;
+      border: 2px solid #FFF4DC;
+      box-shadow: 0 5px 0 #c25580, 0 10px 20px rgba(245, 141, 181, 0.35);
+    }
+    .btn-pink:active:not(:disabled) {
+      box-shadow: 0 2px 0 #c25580, 0 4px 10px rgba(245, 141, 181, 0.25);
+    }
+    .btn-ivory {
+      background: linear-gradient(180deg, #ffffff 0%, #FFF4DC 100%);
+      color: var(--petrol);
+      border: 2px solid #E4BD70;
+      box-shadow: 0 4px 0 #d1b88a, 0 6px 14px rgba(53, 91, 96, 0.1);
+    }
+    .btn-ivory:active:not(:disabled) {
+      box-shadow: 0 1px 0 #d1b88a;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(228, 189, 112, 0.65); }
+      50% { box-shadow: 0 0 0 12px rgba(228, 189, 112, 0); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-pulse-gold {
+      animation: pulseGold 2.4s infinite;
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      z-index: 100;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float, .animate-pop, .animate-pulse-gold, .confetti-piece {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Memory Card Flip */
+    .perspective { perspective: 900px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Custom Range Slider */
+    input[type="range"].zadi-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #55CFC5, #FFDB65, #F58DB5);
+      outline: none;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(53,91,96,0.15);
+    }
+    input[type="range"].zadi-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #E4BD70;
+      border: 3px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(53,91,96,0.3);
+    }
+
+    /* Glass Card */
+    .glass-ivory {
+      background: rgba(255, 248, 232, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(228, 189, 112, 0.65);
+      box-shadow: 0 12px 32px rgba(53, 91, 96, 0.14);
+    }
+
+    /* Protect images from casual drag/selection */
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Focus Accessibility */
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #355B60;
+      outline-offset: 2px;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(85, 207, 197, 0.6); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+    // =========================================================================
+    // 1. UTILITIES & SAFE STORAGE (Restored)
+    // =========================================================================
+    const toArabicDigits = (num) => {
+      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(num).replace(/\d/g, (d) => map[Number(d)]);
+    };
+
+    const memoryStore = {};
+    const storage = {
+      get(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          memoryStore[key] = value;
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. CENTRALIZED ASSET CONFIG, STATIONS & SOURCES (Restored)
+    // =========================================================================
+    const CDN_BASE = 'https://cdn.jsdelivr.net/gh/lanajarad/zadi-land-assets@main/';
+
+    const INITIAL_ASSET_MAP = {
+      'zadi-logo': {
+        label: 'شعار مجلة ملتقى زادي',
+        url: '',
+        customUrl: '',
+        alt: 'شعار مجلة ملتقى زادي'
+      },
+      'zadi-main-mobile': {
+        label: 'خلفية الساحة الرئيسية',
+        url: `${CDN_BASE}Gemini_Generated_Image_7ef6795650d51fe3.jpeg`,
+        customUrl: '',
+        fallbackGrad: 'linear-gradient(180deg, #83C9F5 0%, #FFF4DC 55%, #8ACB79 100%)',
+        alt: 'ساحة زادي لاند الرئيسية'
+      },
+      'zadi-sunnah-mobile': {
+        label: 'خلفية محطة أسرار في أيام البهجة',
+        url: `${CDN_BASE}Gemini_Generated_Image_f9829d73a06cbeba.jpeg`,
+        customUrl: '',
+        fallbackGrad: 'linear-gradient(180deg, #55CFC5 0%, #FFF4DC 100%)',
+        alt: 'محطة أسرار في أيام البهجة'
+      },
+      'zadi-world-mobile': {
+        label: 'خلفية محطة تذكرة إلى عيد آخر',
+        url: `${CDN_BASE}Gemini_Generated_Image_2d4a5fe2bdcfc326.jpeg`,
+        customUrl: '',
+        fallbackGrad: 'linear-gradient(180deg, #83C9F5 0%, #FFDB65 100%)',
+        alt: 'محطة تذكرة إلى عيد آخر'
+      },
+      'zadi-maamoul-mobile': {
+        label: 'خلفية محطة ما وراء المعمول',
+        url: `${CDN_BASE}Gemini_Generated_Image_fb294be737ab565a.jpeg`,
+        customUrl: '',
+        fallbackGrad: 'linear-gradient(180deg, #F58DB5 0%, #FFAA80 100%)',
+        alt: 'محطة ما وراء المعمول'
+      },
+      'zadi-puzzles-mobile': {
+        label: 'خلفية محطة خارج المألوف',
+        url: `${CDN_BASE}Gemini_Generated_Image_503fcb2824617e6a.jpeg`,
+        customUrl: '',
+        fallbackGrad: 'linear-gradient(180deg, #B8A0ED 0%, #55CFC5 100%)',
+        alt: 'محطة خارج المألوف'
+      },
+      'zadi-q-hawwama': {
+        label: 'الحوّامة',
+        url: `${CDN_BASE}Gemini_Generated_Image_83ac22da94a1479e.jpeg`,
+        customUrl: '',
+        alt: 'أطفال يجمعون الحلوى في الدرعية'
+      },
+      'zadi-q-qatar': {
+        label: 'صراف العيدية في قطر',
+        url: `${CDN_BASE}Gemini_Generated_Image_1651fc215f0677f9.jpeg`,
+        customUrl: '',
+        alt: 'صراف آلي للعيديات'
+      },
+      'zadi-q-kahk': {
+        label: 'الكحك المصري',
+        url: `${CDN_BASE}Gemini_Generated_Image_2c6ee2f6871157ad.jpeg`,
+        customUrl: '',
+        alt: 'حلوى عيد مغطاة بالسكر الناعم'
+      },
+      'zadi-q-barazek': {
+        label: 'البرازق',
+        url: `${CDN_BASE}Gemini_Generated_Image_6b4a00a02e56145d.jpeg`,
+        customUrl: '',
+        alt: 'أقراص حلوى بالسمسم'
+      },
+      'zadi-q-makroud': {
+        label: 'المقروض',
+        url: `${CDN_BASE}Gemini_Generated_Image_b54293183557f8c2.jpeg`,
+        customUrl: '',
+        alt: 'حلوى تقليدية محشوة بالتمر'
+      },
+      'zadi-q-kleicha': {
+        label: 'الكليچة العراقية',
+        url: `${CDN_BASE}ق%20الل.jpeg`,
+        customUrl: '',
+        alt: 'لفائف حلوى تقليدية محشوة بالتمر'
+      },
+      'zadi-q-wooden-molds': {
+        label: 'قوالب المعمول الخشبية',
+        url: `${CDN_BASE}Gemini_Generated_Image_761881f51347cb86.jpeg`,
+        customUrl: '',
+        alt: 'قوالب معمول خشبية منقوشة يدوياً'
+      },
+      'zadi-gift-01': {
+        label: 'في رحاب البهجة (العيدية)',
+        url: `${CDN_BASE}Gemini_Generated_Image_7ef6795650d51fe3%20(1).jpeg`,
+        customUrl: '',
+        alt: 'خلفية في رحاب البهجة'
+      }
+    };
+
+    const STATIONS = [
+      {
+        id: 's1',
+        title: 'أسرار في أيام البهجة',
+        subtitle: 'اكتشفي جمال هدي العيد.',
+        icon: '🏮',
+        color: '#55CFC5',
+        accent: '#E4BD70',
+        bgKey: 'zadi-sunnah-mobile',
+        challenges: ['c1', 'c2', 'c3', 'c4'],
+        completionMsg: 'في هدي العيد تفاصيل صغيرة تحمل معاني كبيرة.'
+      },
+      {
+        id: 's2',
+        title: 'تذكرة إلى عيد آخر',
+        subtitle: 'سافري بين عادات الشعوب.',
+        icon: '🌍',
+        color: '#83C9F5',
+        accent: '#FFDB65',
+        bgKey: 'zadi-world-mobile',
+        challenges: ['c7', 'c8', 'c9'],
+        completionMsg: 'تختلف العادات، وتتقارب القلوب في فرحة العيد.'
+      },
+      {
+        id: 's3',
+        title: 'ما وراء المعمول',
+        subtitle: 'لكل ضيافة حكاية.',
+        icon: '🍪',
+        color: '#F58DB5',
+        accent: '#FFAA80',
+        bgKey: 'zadi-maamoul-mobile',
+        challenges: ['c10', 'c11', 'c12'],
+        completionMsg: 'وراء كل ضيافة ذاكرة وحكاية وتراث يستحق أن يُروى.'
+      },
+      {
+        id: 's4',
+        title: 'خارج المألوف',
+        subtitle: 'اختبري دهشتكِ وذكاءكِ.',
+        icon: '🧩',
+        color: '#B8A0ED',
+        accent: '#55CFC5',
+        bgKey: 'zadi-puzzles-mobile',
+        challenges: ['c13', 'c14', 'c15', 'c16'],
+        completionMsg: 'حين نغيّر زاوية النظر، تبدأ الدهشة.'
+      }
+    ];
+
+    const SOURCES_LIST = [
+      { title: 'ماذا كان يقرأ؟', ref: 'صحيح مسلم (878، 891).' },
+      { title: 'بين هلال وصلاة', ref: 'صحيح البخاري (1503، 1511)، والمجموع للنووي، باب زكاة الفطر.' },
+      { title: 'صلاة بلا نداء', ref: 'صحيح مسلم (886).' },
+      { title: 'تهنئة عبر القرون', ref: 'فتح الباري لابن حجر، من أثر جبير بن نفير بإسناد حسّنه ابن حجر.' },
+      { title: 'الحوّامة', ref: 'Diriyah Gate Development Authority, Al-Hawama.' },
+      { title: 'صراف العيدية', ref: 'Qatar Central Bank, Annual Report 2025, Eidiya ATM initiative.' },
+      { title: 'قوالب المعمول الخشبية', ref: 'Syrian Arab News Agency, Wooden Ma’amoul Molds: A Damascene Legacy.' }
+    ];
+
+    // =========================================================================
+    // 3. SHARED UI COMPONENTS (Restored)
+    // =========================================================================
+    const SmartImage = ({ assetKey, assets, className = '', fallbackIcon = '🖼️' }) => {
+      const info = assets[assetKey];
+      const src = info?.customUrl || info?.url;
+      const [errored, setErrored] = useState(false);
+
+      useEffect(() => { setErrored(false); }, [src]);
+
+      if (!src || errored) {
+        return (
+          <div
+            className={`flex items-center justify-center bg-[#FFF4DC] border-2 border-dashed border-[#E4BD70] text-3xl select-none ${className}`}
+            role="img"
+            aria-label={info?.alt || info?.label || 'صورة'}
+          >
+            <span>{fallbackIcon}</span>
+          </div>
+        );
+      }
+
+      return (
+        <img
+          src={src}
+          alt={info?.alt || info?.label || ''}
+          onError={() => setErrored(true)}
+          className={className}
+        />
+      );
+    };
+
+    const LogoBadge = ({ assets, className = '' }) => {
+      const info = assets['zadi-logo'];
+      const src = info?.customUrl || info?.url;
+      if (src) {
+        return (
+          <img
+            src={src}
+            alt="شعار مجلة ملتقى زادي"
+            className={`h-14 w-auto mx-auto object-contain ${className}`}
+          />
+        );
+      }
+      return (
+        <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#E4BD70] shadow-sm mx-auto ${className}`}>
+          <span className="text-sm font-extrabold text-[#355B60]">مجلة ملتقى زادي</span>
+        </div>
+      );
+    };
+
+    const FeedbackBox = ({ isCorrect, title, text, source }) => (
+      <div
+        className={`mt-4 p-3.5 rounded-2xl border-2 text-right animate-pop ${
+          isCorrect
+            ? 'bg-[#eefaf0] border-[#8ACB79] text-[#285234]'
+            : 'bg-[#FFF4DC] border-[#E4BD70] text-[#355B60]'
+        }`}
+      >
+        <p className="font-extrabold text-sm mb-1">
+          {title || (isCorrect ? 'أحسنتِ! نجمة جديدة تضيء رحلتكِ.' : 'معلومة جديدة تستحق أن نتذكرها!')}
+        </p>
+        <p className="text-xs sm:text-sm leading-relaxed">{text}</p>
+        {source && (
+          <p className="text-[11px] opacity-75 mt-1.5 font-semibold">المصدر: {source}</p>
+        )}
+      </div>
+    );
+
+    const ConfettiBurst = ({ active }) => {
+      const pieces = useMemo(() => {
+        const colors = ['#55CFC5', '#F58DB5', '#FFDB65', '#83C9F5', '#B8A0ED', '#FFAA80', '#E4BD70'];
+        return Array.from({ length: 28 }).map((_, i) => ({
+          id: i,
+          left: `${Math.random() * 100}%`,
+          color: colors[i % colors.length],
+          delay: `${Math.random() * 0.4}s`,
+          duration: `${2 + Math.random() * 1.2}s`,
+          size: `${6 + Math.random() * 6}px`
+        }));
+      }, []);
+
+      if (!active) return null;
+      return (
+        <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+          {pieces.map(p => (
+            <div
+              key={p.id}
+              className="confetti-piece rounded-sm"
+              style={{
+                left: p.left,
+                backgroundColor: p.color,
+                width: p.size,
+                height: p.size,
+                animationDelay: p.delay,
+                animationDuration: p.duration
+              }}
+            />
+          ))}
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // 4. INDIVIDUAL INTERACTIVE CHALLENGES (14 Challenges - 16 Stars)
+    // =========================================================================
+
+    // C1: ماذا كان يقرأ؟ (2x2 Elegant Selection Cards)
+    const Challenge1 = ({ onComplete, saved }) => {
+      const options = [
+        { text: 'الشمس والليل', bg: '#FFF4DC', border: '#E4BD70' },
+        { text: 'الأعلى والغاشية', bg: '#e6f9f7', border: '#55CFC5' },
+        { text: 'الفجر والبلد', bg: '#fbf3e0', border: '#E4BD70' },
+        { text: 'الضحى والشرح', bg: '#fdeef4', border: '#F58DB5' },
+      ];
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === 'الأعلى والغاشية';
+
+      const handlePick = (optText) => {
+        if (submitted) return;
+        setSelected(optText);
+        onComplete('c1', optText === 'الأعلى والغاشية' ? 1 : 0, { answer: optText });
+      };
+
+      return (
+        <div>
+          <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#e6f9f7] text-[#2f857e] border border-[#55CFC5]/50 mb-2">
+            ماذا كان يقرأ؟
+          </span>
+          <h3 className="text-lg font-bold text-[#355B60] mb-4 leading-snug">
+            ما السورتان اللتان ثبت أن النبي ﷺ كان يقرأ بهما في صلاة العيد؟
+          </h3>
+          <div className="grid grid-cols-2 gap-3">
+            {options.map(opt => {
+              const active = (saved?.answer ?? selected) === opt.text;
+              const right = opt.text === 'الأعلى والغاشية';
+              return (
+                <button
+                  key={opt.text}
+                  disabled={submitted}
+                  onClick={() => handlePick(opt.text)}
+                  className={`relative p-4 rounded-2xl font-bold text-base border-2 transition min-h-[78px] flex flex-col items-center justify-center text-center shadow-sm ${
+                    submitted
+                      ? right
+                        ? 'bg-[#eefaf0] text-[#285234] border-[#E4BD70] shadow-[0_0_16px_rgba(228,189,112,0.75)] scale-[1.02]'
+                        : active
+                          ? 'bg-[#F58DB5]/25 border-[#F58DB5] text-[#355B60]'
+                          : 'bg-white/60 border-gray-200 text-gray-400 opacity-70'
+                      : 'hover:scale-[1.03] text-[#355B60]'
+                  }`}
+                  style={!submitted ? { backgroundColor: opt.bg, borderColor: opt.border } : undefined}
+                >
+                  {submitted && right && (
+                    <span className="absolute -top-2.5 -left-2 text-lg animate-pop" aria-hidden="true">✨</span>
+                  )}
+                  <span>{submitted && right ? '✓ ' : ''}{opt.text}</span>
+                </button>
+              );
+            })}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              title={isCorrect ? 'رائع! اكتشفتِ سراً جديداً.' : 'معلومة جميلة تستحق أن نتذكرها!'}
+              text="ثبت أن النبي ﷺ كان يقرأ بالأعلى والغاشية في العيدين، وثبت عنه أيضاً قراءة سورتي ق والقمر."
+              source="صحيح مسلم (878، 891)."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C2: بين هلال وصلاة (Interactive Visual Timeline)
+    const Challenge2 = ({ onComplete, saved }) => {
+      const options = [
+        'من فجر آخر يوم من رمضان حتى غروب يوم العيد.',
+        'من غروب آخر يوم من رمضان حتى ظهر يوم العيد.',
+        'من غروب آخر يوم من رمضان حتى صلاة العيد.',
+        'من فجر يوم العيد حتى غروب شمسه.'
+      ];
+      const correctOpt = 'من غروب آخر يوم من رمضان حتى صلاة العيد.';
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === correctOpt;
+
+      const handlePick = (opt) => {
+        if (submitted) return;
+        setSelected(opt);
+        onComplete('c2', opt === correctOpt ? 1 : 0, { answer: opt });
+      };
+
+      const timelinePoints = [
+        { icon: '🌇', label: 'غروب آخر يوم', sub: 'رمضان' },
+        { icon: '🌙', label: 'الهلال', sub: 'ليلة العيد' },
+        { icon: '🌅', label: 'الفجر', sub: 'يوم العيد' },
+        { icon: '🕌', label: 'صلاة العيد', sub: 'الأفضل قبلها' },
+        { icon: '☀️', label: 'الظهر', sub: 'يوم العيد' },
+      ];
+
+      return (
+        <div>
+          <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF4DC] text-[#355B60] border border-[#E4BD70] mb-2">
+            بين هلال وصلاة
+          </span>
+          <h3 className="text-base font-bold text-[#355B60] mb-3 leading-snug">
+            متى يبدأ وقت وجوب زكاة الفطر عند جمهور الفقهاء، ومتى ينتهي الوقت الأفضل لأدائها؟
+          </h3>
+
+          {/* Interactive SVG/CSS Timeline */}
+          <div className="bg-white rounded-2xl p-3 border-2 border-[#E4BD70]/60 mb-3 relative overflow-hidden">
+            <div className="relative flex items-start justify-between pt-1 pb-1">
+              {/* Base Track Line */}
+              <div className="absolute top-[22px] right-4 left-4 h-1.5 bg-gray-200 rounded-full z-0"></div>
+              {/* Highlighted Correct Interval (Revealed ONLY after submission) */}
+              {submitted && (
+                <div
+                  aria-hidden="true"
+                  className="absolute top-[20px] h-2.5 rounded-full z-0 transition-all duration-700 animate-pop"
+                  style={{
+                    right: '8%',
+                    width: '67%',
+                    background: 'linear-gradient(90deg, #E4BD70 0%, #FFDB65 50%, #55CFC5 100%)',
+                    boxShadow: '0 0 12px rgba(228,189,112,0.85)'
+                  }}
+                />
+              )}
+              {timelinePoints.map((pt, idx) => {
+                const inCorrectRange = submitted && idx <= 3;
+                return (
+                  <div key={pt.label} className="relative z-10 flex flex-col items-center text-center w-1/5">
+                    <div className={`w-9 h-9 rounded-full flex items-center justify-center text-base border-2 transition ${
+                      inCorrectRange
+                        ? 'bg-[#FFF4DC] border-[#E4BD70] shadow-md scale-105'
+                        : 'bg-gray-50 border-gray-200'
+                    }`}>
+                      {pt.icon}
+                    </div>
+                    <span className="text-[9px] font-bold text-[#355B60] mt-1 leading-tight">{pt.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+            {submitted && (
+              <p className="text-[10px] font-bold text-[#2f857e] text-center mt-1.5 animate-pop">
+                الفترة المظللة: من غروب شمس آخر يوم من رمضان حتى صلاة العيد
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {options.map(opt => {
+              const active = (saved?.answer ?? selected) === opt;
+              const right = opt === correctOpt;
+              return (
+                <button
+                  key={opt}
+                  disabled={submitted}
+                  onClick={() => handlePick(opt)}
+                  className={`p-3 rounded-xl font-bold text-xs sm:text-sm border-2 text-right transition min-h-[46px] ${
+                    submitted
+                      ? right
+                        ? 'bg-[#8ACB79] text-white border-[#67a657]'
+                        : active
+                          ? 'bg-[#FFAA80]/40 border-[#FFAA80] text-[#355B60]'
+                          : 'bg-white/60 border-gray-200 text-gray-400'
+                      : 'btn-ivory hover:bg-[#FFF4DC]'
+                  }`}
+                >
+                  {submitted && right ? '✓ ' : ''}{opt}
+                </button>
+              );
+            })}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="تجب زكاة الفطر عند جمهور الفقهاء بغروب شمس آخر يوم من رمضان، ويُستحب إخراجها قبل صلاة العيد."
+              source="صحيح البخاري (1503، 1511)، والمجموع للنووي، باب زكاة الفطر."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C3: صلاة بلا نداء (Geometric Multiple-Choice Cards + Crescent Animation)
+    const Challenge3 = ({ onComplete, saved }) => {
+      const options = [
+        'بأذان دون إقامة.',
+        'بإقامة دون أذان.',
+        'بنداء «الصلاة جامعة».',
+        'دون أذان أو إقامة أو نداء.'
+      ];
+      const correctOpt = 'دون أذان أو إقامة أو نداء.';
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === correctOpt;
+
+      const handlePick = (opt) => {
+        if (submitted) return;
+        setSelected(opt);
+        onComplete('c3', opt === correctOpt ? 1 : 0, { answer: opt });
+      };
+
+      return (
+        <div>
+          <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#e6f9f7] text-[#2f857e] border border-[#55CFC5]/50 mb-2">
+            صلاة بلا نداء
+          </span>
+          <h3 className="text-lg font-bold text-[#355B60] mb-3 leading-snug">
+            كيف كان النبي ﷺ يقيم صلاة العيد؟
+          </h3>
+          {submitted && isCorrect && (
+            <div className="flex justify-center mb-3 animate-pop" aria-hidden="true">
+              <div className="w-14 h-14 rounded-full bg-[#FFF4DC] border-2 border-[#E4BD70] flex items-center justify-center shadow-[0_0_20px_rgba(228,189,112,0.85)]">
+                <svg viewBox="0 0 24 24" className="w-8 h-8 text-[#E4BD70]" fill="currentColor">
+                  <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                </svg>
+              </div>
+            </div>
+          )}
+          <div className="grid grid-cols-1 gap-2.5">
+            {options.map(opt => {
+              const active = (saved?.answer ?? selected) === opt;
+              const right = opt === correctOpt;
+              return (
+                <button
+                  key={opt}
+                  disabled={submitted}
+                  onClick={() => handlePick(opt)}
+                  className={`relative p-3.5 rounded-2xl font-bold text-sm border-2 text-right flex items-center justify-between transition min-h-[50px] ${
+                    submitted
+                      ? right
+                        ? 'bg-[#8ACB79] text-white border-[#67a657]'
+                        : active
+                          ? 'bg-[#FFAA80]/40 border-[#FFAA80] text-[#355B60]'
+                          : 'bg-white/60 border-gray-200 text-gray-400'
+                      : 'btn-ivory hover:bg-[#FFF4DC]'
+                  }`}
+                >
+                  <span>{submitted && right ? '✓ ' : ''}{opt}</span>
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 opacity-40 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9L9.5 7 12 2z" />
+                  </svg>
+                </button>
+              );
+            })}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="لصلاة العيد خصوصيتها؛ فقد ثبت في السنة أنها تُصلّى دون أذان أو إقامة أو نداء."
+              source="صحيح مسلم (886)."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C4: تهنئة عبر القرون (Word Arrangement Puzzle -> تقبّل الله منا ومنك)
+    const Challenge4 = ({ onComplete, saved }) => {
+      const tiles = [
+        { text: 'ومنك', bg: '#fdeef4', border: '#F58DB5' },
+        { text: 'الله', bg: '#e6f9f7', border: '#55CFC5' },
+        { text: 'تقبّل', bg: '#FFF4DC', border: '#E4BD70' },
+        { text: 'منا', bg: '#eef6fc', border: '#83C9F5' },
+      ];
+      const [picked, setPicked] = useState(saved?.picked || []);
+      const submitted = Boolean(saved);
+      const phrase = (saved?.picked || picked).map(i => tiles[i].text).join(' ');
+      const isCorrect = phrase === 'تقبّل الله منا ومنك';
+
+      const handlePick = (idx) => {
+        if (submitted || picked.includes(idx)) return;
+        setPicked([...picked, idx]);
+      };
+
+      const handleReset = () => {
+        if (!submitted) setPicked([]);
+      };
+
+      const handleSubmit = () => {
+        if (submitted || picked.length < tiles.length) return;
+        const ok = picked.map(i => tiles[i].text).join(' ') === 'تقبّل الله منا ومنك';
+        onComplete('c4', ok ? 1 : 0, { picked });
+      };
+
+      return (
+        <div>
+          <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#fdeef4] text-[#c25580] border border-[#F58DB5]/50 mb-2">
+            تهنئة عبر القرون
+          </span>
+          <h3 className="text-base font-bold text-[#355B60] mb-1 leading-relaxed">
+            كيف كان أصحاب رسول الله ﷺ يهنئون بعضهم عند اللقاء يوم العيد، بحسب ما نُقل عنهم؟
+          </h3>
+          <p className="text-xs text-[#355B60]/80 mb-3">
+            رتّبي الكلمات لتكتشفي التهنئة المأثورة عن الصحابة.
+          </p>
+
+          {/* Answer Area / Decorative Card after completion */}
+          {submitted && isCorrect ? (
+            <div className="bg-gradient-to-br from-[#FFF4DC] via-white to-[#fdeef4] p-5 rounded-3xl border-2 border-[#E4BD70] text-center shadow-[0_0_20px_rgba(228,189,112,0.45)] mb-3 animate-pop">
+              <div className="text-lg mb-1" aria-hidden="true">🌸 ✨ 🌸</div>
+              <p className="font-diwani text-3xl font-bold text-[#355B60] leading-relaxed">
+                تقبّل الله منا ومنك
+              </p>
+              <div className="text-xs text-[#c25580] font-bold mt-1">تهنئة مأثورة بالعيد</div>
+            </div>
+          ) : (
+            <div className="bg-white p-4 rounded-2xl border-2 border-[#E4BD70] text-center min-h-[64px] flex flex-wrap items-center justify-center gap-2 mb-3">
+              {picked.length === 0 ? (
+                <span className="text-sm text-[#355B60]/45 font-semibold">اضغطي على الكلمات بالترتيب الصحيح</span>
+              ) : (
+                picked.map(idx => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1 rounded-xl font-bold text-base border"
+                    style={{ backgroundColor: tiles[idx].bg, borderColor: tiles[idx].border, color: '#355B60' }}
+                  >
+                    {tiles[idx].text}
+                  </span>
+                ))
+              )}
+            </div>
+          )}
+
+          {!submitted && (
+            <>
+              <div className="flex flex-wrap justify-center gap-2.5 mb-4">
+                {tiles.map((t, idx) => (
+                  <button
+                    key={t.text}
+                    disabled={picked.includes(idx)}
+                    onClick={() => handlePick(idx)}
+                    className={`px-4 py-2.5 rounded-2xl font-bold text-base border-2 transition min-h-[46px] ${
+                      picked.includes(idx)
+                        ? 'bg-gray-100 text-gray-300 border-gray-200'
+                        : 'text-[#355B60] shadow-sm hover:scale-105'
+                    }`}
+                    style={!picked.includes(idx) ? { backgroundColor: t.bg, borderColor: t.border } : undefined}
+                  >
+                    {t.text}
+                  </button>
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={handleSubmit}
+                  disabled={picked.length < tiles.length}
+                  className="btn-3d btn-turquoise flex-1 rounded-2xl font-bold text-sm disabled:opacity-50"
+                >
+                  تحقّقي من الإجابة
+                </button>
+                <button
+                  onClick={handleReset}
+                  disabled={picked.length === 0}
+                  className="btn-3d btn-ivory px-4 rounded-2xl text-xs font-bold disabled:opacity-50"
+                >
+                  إعادة الترتيب
+                </button>
+              </div>
+            </>
+          )}
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="التهنئة الصحيحة: «تقبّل الله منا ومنك». تهنئة مأثورة عن الصحابة، تجمع في كلمات قليلة بين بهجة العيد والدعاء بقبول العبادة."
+              source="فتح الباري لابن حجر، من أثر جبير بن نفير بإسناد حسّنه ابن حجر."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C7: جواز سفر العيد (3-pair matching, max 3 stars)
+    const Challenge7 = ({ onComplete, saved }) => {
+      const countries = ['إندونيسيا', 'تركيا', 'ماليزيا'];
+      const customs = useMemo(() => ['عيد السكر', 'البيوت المفتوحة لاستقبال الضيوف', 'العودة الجماعية إلى مسقط الرأس'], []);
+      const correctMap = {
+        'إندونيسيا': 'العودة الجماعية إلى مسقط الرأس',
+        'تركيا': 'عيد السكر',
+        'ماليزيا': 'البيوت المفتوحة لاستقبال الضيوف'
+      };
+      const [activeCountry, setActiveCountry] = useState(null);
+      const [matches, setMatches] = useState(saved?.matches || {});
+      const submitted = Boolean(saved);
+
+      const handleCountryClick = (c) => {
+        if (submitted) return;
+        setActiveCountry(c === activeCountry ? null : c);
+      };
+
+      const handleCustomClick = (cust) => {
+        if (submitted || !activeCountry) return;
+        const next = { ...matches };
+        Object.keys(next).forEach(k => { if (next[k] === cust) delete next[k]; });
+        next[activeCountry] = cust;
+        setMatches(next);
+        setActiveCountry(null);
+      };
+
+      const handleSubmit = () => {
+        if (submitted || Object.keys(matches).length < 3) return;
+        let pts = 0;
+        countries.forEach(c => { if (matches[c] === correctMap[c]) pts++; });
+        onComplete('c7', pts, { matches });
+      };
+
+      const badgeColor = ['#55CFC5', '#F58DB5', '#FFDB65'];
+
+      return (
+        <div>
+          <h3 className="text-base font-bold text-[#355B60] mb-1">
+            لكل بلد حكاية في العيد. صِلي كل عادة بالبلد الذي اشتهر بها:
+          </h3>
+          <p className="text-xs text-[#355B60]/75 mb-3">اضغطي على البلد أولاً ثم على العادة المناسبة له.</p>
+          <div className="grid grid-cols-2 gap-3 mb-4">
+            <div className="flex flex-col gap-2.5">
+              {countries.map((c, i) => {
+                const isActive = activeCountry === c;
+                const matched = Boolean(matches[c]);
+                return (
+                  <button
+                    key={c}
+                    disabled={submitted}
+                    onClick={() => handleCountryClick(c)}
+                    className={`p-3 rounded-xl font-bold text-sm border-2 text-center transition ${
+                      isActive ? 'bg-[#83C9F5] text-white border-[#355B60]'
+                      : matched ? 'bg-[#FFF4DC] border-[#E4BD70] text-[#355B60]'
+                      : 'bg-white border-gray-200 text-[#355B60]'
+                    }`}
+                  >
+                    <span className="inline-block w-2.5 h-2.5 rounded-full ml-1.5" style={{ backgroundColor: matched ? badgeColor[i] : '#ddd' }}></span>
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex flex-col gap-2.5">
+              {customs.map(cust => {
+                const owner = Object.keys(matches).find(k => matches[k] === cust);
+                const ownerIdx = owner ? countries.indexOf(owner) : -1;
+                return (
+                  <button
+                    key={cust}
+                    disabled={submitted || !activeCountry}
+                    onClick={() => handleCustomClick(cust)}
+                    className={`p-2.5 rounded-xl font-semibold text-xs leading-snug border-2 text-center transition ${
+                      owner ? 'bg-[#FFF4DC] border-[#E4BD70] text-[#355B60]'
+                      : activeCountry ? 'bg-white border-[#83C9F5] hover:bg-[#e9f6f5]' : 'bg-white/80 border-gray-200'
+                    }`}
+                  >
+                    {ownerIdx !== -1 && (
+                      <span className="inline-block w-2 h-2 rounded-full ml-1" style={{ backgroundColor: badgeColor[ownerIdx] }}></span>
+                    )}
+                    {cust}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {!submitted && (
+            <button onClick={handleSubmit} disabled={Object.keys(matches).length < 3} className="btn-3d btn-turquoise w-full rounded-2xl font-bold disabled:opacity-50">
+              اعتماد المطابقة ({toArabicDigits(Object.keys(matches).length)} / ٣)
+            </button>
+          )}
+          {submitted && (
+            <FeedbackBox
+              isCorrect={saved.score === 3}
+              title={`أصبتِ ${toArabicDigits(saved.score)} من ٣ مطابقات!`}
+              text="إندونيسيا: العودة الجماعية لمسقط الرأس (Mudik). تركيا: عيد السكر (Şeker Bayramı). ماليزيا: البيوت المفتوحة لاستقبال الضيوف."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C8: الحوّامة
+    const Challenge8 = ({ onComplete, saved, assets }) => {
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === 'السعودية';
+
+      const handlePick = (opt) => {
+        if (submitted) return;
+        setSelected(opt);
+        onComplete('c8', opt === 'السعودية' ? 1 : 0, { answer: opt });
+      };
+
+      return (
+        <div>
+          <SmartImage assetKey="zadi-q-hawwama" assets={assets} className="w-full aspect-square max-w-[230px] mx-auto object-cover rounded-2xl border-2 border-[#E4BD70] mb-3" />
+          <h3 className="text-base font-bold text-[#355B60] mb-3 leading-relaxed">
+            في أي بلد يتجول الأطفال بين بيوت الجيران مرددين الأهازيج وجامعين الحلوى والعيديات ضمن عادة تُعرف بالحوّامة؟
+          </h3>
+          <div className="grid grid-cols-3 gap-2">
+            {['السعودية', 'المغرب', 'إندونيسيا'].map(opt => {
+              const right = opt === 'السعودية';
+              return (
+                <button
+                  key={opt}
+                  disabled={submitted}
+                  onClick={() => handlePick(opt)}
+                  className={`p-3 rounded-xl font-bold text-sm border-2 transition ${
+                    submitted
+                      ? right ? 'bg-[#8ACB79] text-white border-[#67a657]' : selected === opt ? 'bg-[#FFAA80]/40 border-[#FFAA80]' : 'bg-white/60 border-gray-200'
+                      : 'btn-ivory'
+                  }`}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="الحوّامة من العادات المعروفة في الدرعية، حيث يتجول الأطفال بين البيوت احتفاءً بقرب عيد الفطر."
+              source="Diriyah Gate Development Authority, Al-Hawama."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C9: عيدية بطابع عصري (Intro + Memory Cards)
+    const Challenge9 = ({ onComplete, saved, assets }) => {
+      const [stage, setStage] = useState(saved ? 'done' : 'intro');
+      const deck = useMemo(() => [
+        { id: 1, pair: 'a', text: 'قطر' },
+        { id: 2, pair: 'a', text: 'صراف العيدية' },
+        { id: 3, pair: 'b', text: 'تركيا' },
+        { id: 4, pair: 'b', text: 'عيد السكر' },
+        { id: 5, pair: 'c', text: 'إندونيسيا' },
+        { id: 6, pair: 'c', text: 'العودة إلى مسقط الرأس' },
+      ].sort(() => Math.random() - 0.5), []);
+
+      const [flipped, setFlipped] = useState([]);
+      const [matchedPairs, setMatchedPairs] = useState(saved ? ['a', 'b', 'c'] : []);
+      const lockRef = useRef(false);
+
+      const handleFlip = (idx) => {
+        if (lockRef.current || flipped.includes(idx) || matchedPairs.includes(deck[idx].pair)) return;
+        const next = [...flipped, idx];
+        setFlipped(next);
+        if (next.length === 2) {
+          lockRef.current = true;
+          const [i1, i2] = next;
+          if (deck[i1].pair === deck[i2].pair) {
+            const mp = [...matchedPairs, deck[i1].pair];
+            setMatchedPairs(mp);
+            setFlipped([]);
+            lockRef.current = false;
+            if (mp.length === 3) {
+              setStage('done');
+              onComplete('c9', 1, { done: true });
+            }
+          } else {
+            setTimeout(() => {
+              setFlipped([]);
+              lockRef.current = false;
+            }, 700);
+          }
+        }
+      };
+
+      if (stage === 'intro') {
+        return (
+          <div className="text-center">
+            <SmartImage assetKey="zadi-q-qatar" assets={assets} className="w-full aspect-square max-w-[210px] mx-auto object-cover rounded-2xl border-2 border-[#E4BD70] mb-3" fallbackIcon="🏧" />
+            <h3 className="text-base font-bold text-[#355B60] mb-2">
+              هل تخيلتِ يوماً أن توجد أجهزة صراف آلي مخصصة لتجهيز العيديات؟
+            </h3>
+            <p className="text-sm bg-white p-3 rounded-xl border border-[#E4BD70]/60 mb-4 leading-relaxed">
+              أطلق مصرف قطر المركزي خدمة صراف العيدية لتسهيل الحصول على أوراق نقدية جديدة استعداداً للعيد.
+            </p>
+            <button onClick={() => setStage('game')} className="btn-3d btn-turquoise px-6 rounded-2xl font-bold w-full">
+              ابدئي لعبة الذاكرة
+            </button>
+          </div>
+        );
+      }
+
+      return (
+        <div>
+          <h3 className="text-base font-bold text-[#355B60] mb-3 text-center">
+            طابقي كل بلد بالعادة أو المبادرة المرتبطة به:
+          </h3>
+          <div className="grid grid-cols-3 gap-2.5 perspective">
+            {deck.map((card, idx) => {
+              const isOpen = flipped.includes(idx) || matchedPairs.includes(card.pair) || stage === 'done';
+              return (
+                <button
+                  key={card.id}
+                  onClick={() => handleFlip(idx)}
+                  className={`h-24 rounded-2xl border-2 font-bold text-xs p-2 flex items-center justify-center text-center transition ${
+                    isOpen
+                      ? matchedPairs.includes(card.pair)
+                        ? 'bg-[#8ACB79] text-white border-[#67a657]'
+                        : 'bg-white text-[#355B60] border-[#83C9F5]'
+                      : 'bg-gradient-to-br from-[#83C9F5] to-[#55CFC5] text-white border-[#fff] shadow'
+                  }`}
+                >
+                  {isOpen ? card.text : '✦'}
+                </button>
+              );
+            })}
+          </div>
+          {stage === 'done' && (
+            <FeedbackBox
+              isCorrect={true}
+              text="من العادات القديمة إلى التقنيات الحديثة، تبقى فرحة العيدية حاضرة!"
+              source="Qatar Central Bank, Annual Report 2025, Eidiya ATM initiative."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C10: ضيافة من مصر
+    const Challenge10 = ({ onComplete, saved, assets }) => {
+      const items = useMemo(() => [
+        { key: 'zadi-q-kahk', name: 'الكحك المصري', isRight: true },
+        { key: 'zadi-q-barazek', name: 'البرازق', isRight: false },
+        { key: 'zadi-q-makroud', name: 'المقروض', isRight: false },
+      ].sort(() => Math.random() - 0.5), []);
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === 'zadi-q-kahk';
+
+      const handlePick = (key) => {
+        if (submitted) return;
+        setSelected(key);
+        onComplete('c10', key === 'zadi-q-kahk' ? 1 : 0, { answer: key });
+      };
+
+      return (
+        <div>
+          <h3 className="text-base font-bold text-[#355B60] mb-3 leading-relaxed">
+            ما اسم الحلوى التي تتصدر ضيافة العيد في مصر، وتُغطّى عادة بالسكر الناعم؟
+          </h3>
+          <div className="grid grid-cols-3 gap-2.5">
+            {items.map(it => (
+              <button
+                key={it.key}
+                disabled={submitted}
+                onClick={() => handlePick(it.key)}
+                className={`p-1.5 rounded-2xl border-2 transition ${
+                  submitted
+                    ? it.isRight ? 'border-[#8ACB79] bg-[#eefaf0]' : selected === it.key ? 'border-[#F58DB5] bg-[#F58DB5]/20' : 'border-gray-200 opacity-70'
+                    : 'border-[#E4BD70] bg-white hover:scale-[1.03]'
+                }`}
+              >
+                <SmartImage assetKey={it.key} assets={assets} className="w-full aspect-square object-cover rounded-xl" fallbackIcon="🍪" />
+                {submitted && (
+                  <span className="block text-[11px] font-bold mt-1 text-[#355B60]">{it.name}</span>
+                )}
+              </button>
+            ))}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="الكحك هو الكعك بالتسمية المصرية الدارجة، ومن أشهر حلويات عيد الفطر في مصر."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C11: حلوى تحمل حكاية
+    const Challenge11 = ({ onComplete, saved, assets }) => {
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === 'الكليچة';
+
+      const handlePick = (opt) => {
+        if (submitted) return;
+        setSelected(opt);
+        onComplete('c11', opt === 'الكليچة' ? 1 : 0, { answer: opt });
+      };
+
+      return (
+        <div>
+          <SmartImage assetKey="zadi-q-kleicha" assets={assets} className="w-full aspect-square max-w-[220px] mx-auto object-cover rounded-2xl border-2 border-[#E4BD70] mb-3" fallbackIcon="🥐" />
+          <h3 className="text-base font-bold text-[#355B60] mb-3 leading-relaxed">
+            ما اسم هذه الحلوى العراقية التي تُعدّ من أشهر ضيافات العيد، ومن أنواعها لفائف محشوة بالتمر؟
+          </h3>
+          <div className="grid grid-cols-3 gap-2">
+            {['الكليچة', 'المقروض', 'البرازق'].map(opt => (
+              <button
+                key={opt}
+                disabled={submitted}
+                onClick={() => handlePick(opt)}
+                className={`p-3 rounded-xl font-bold text-sm border-2 transition ${
+                  submitted
+                    ? opt === 'الكليچة' ? 'bg-[#8ACB79] text-white border-[#67a657]' : selected === opt ? 'bg-[#FFAA80]/40 border-[#FFAA80]' : 'bg-white/60 border-gray-200'
+                    : 'btn-ivory'
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="الكليچة من الحلويات العراقية التقليدية، وتتنوع أشكالها وحشواتها، ومنها التمر."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C12: ذاكرة الخشب (Historical slider)
+    const Challenge12 = ({ onComplete, saved, assets }) => {
+      const options = ['نحو 30 عاماً', 'نحو 70 عاماً', 'نحو 100 عام', 'أكثر من 150 عاماً'];
+      const [val, setVal] = useState(saved?.idx ?? 0);
+      const [touched, setTouched] = useState(Boolean(saved));
+      const submitted = Boolean(saved);
+      const isCorrect = (saved?.idx ?? val) === 3;
+
+      const handleSubmit = () => {
+        if (submitted || !touched) return;
+        onComplete('c12', val === 3 ? 1 : 0, { idx: val });
+      };
+
+      return (
+        <div>
+          <SmartImage assetKey="zadi-q-wooden-molds" assets={assets} className="w-full aspect-square max-w-[210px] mx-auto object-cover rounded-2xl border-2 border-[#E4BD70] mb-3" fallbackIcon="🪵" />
+          <h3 className="text-base font-bold text-[#355B60] mb-3 leading-relaxed">
+            كم تتوقعين أن يبلغ عمر الحرفة المتوارثة في إحدى أقدم ورش صناعة قوالب المعمول الخشبية في دمشق القديمة؟
+          </h3>
+          <div className="bg-white p-4 rounded-2xl border-2 border-[#E4BD70] mb-3">
+            <input
+              type="range"
+              min="0"
+              max="3"
+              step="1"
+              disabled={submitted}
+              value={val}
+              onChange={(e) => { setVal(Number(e.target.value)); setTouched(true); }}
+              className="zadi-slider mb-3"
+              aria-label="اختاري تقديرك لعمر الحرفة"
+            />
+            <div className="flex justify-between text-[11px] font-bold text-[#355B60]">
+              {options.map((o, i) => (
+                <span key={o} className={val === i ? 'text-[#c25580] scale-105' : 'opacity-65'}>
+                  {o.replace('نحو ', '').replace('أكثر من ', '+')}
+                </span>
+              ))}
+            </div>
+            <div className="mt-3 text-center font-extrabold text-[#355B60] bg-[#FFF4DC] py-1.5 rounded-xl">
+              {touched ? options[val] : 'حرّكي المؤشر لاختيار تقديركِ'}
+            </div>
+          </div>
+          {!submitted && (
+            <button onClick={handleSubmit} disabled={!touched} className="btn-3d btn-turquoise w-full rounded-2xl font-bold disabled:opacity-50">
+              اعتماد التقدير
+            </button>
+          )}
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="في دمشق القديمة، توارث حرفيون صناعة قوالب المعمول الخشبية منذ أكثر من قرن ونصف، وما زالت نقوشها تحفظ شيئاً من ذاكرة العيد."
+              source="Syrian Arab News Agency, Wooden Ma’amoul Molds: A Damascene Legacy."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C13: حين تخدعكِ عيناكِ (Ebbinghaus illusion SVG)
+    const Challenge13 = ({ onComplete, saved }) => {
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === 'متساويتان';
+
+      const handlePick = (opt) => {
+        if (submitted) return;
+        setSelected(opt);
+        onComplete('c13', opt === 'متساويتان' ? 1 : 0, { answer: opt });
+      };
+
+      const renderRing = (cx, cy, count, ringR, dotR) =>
+        Array.from({ length: count }).map((_, i) => {
+          const angle = (i * 2 * Math.PI) / count;
+          return (
+            <circle
+              key={i}
+              cx={cx + Math.cos(angle) * ringR}
+              cy={cy + Math.sin(angle) * ringR}
+              r={dotR}
+              fill="#B8A0ED"
+              style={{ transition: 'opacity 0.7s ease', opacity: submitted ? 0 : 0.85 }}
+            />
+          );
+        });
+
+      return (
+        <div className="bg-white rounded-2xl p-3">
+          <h3 className="text-base font-bold text-[#355B60] mb-3">
+            أيّ الدائرتين الورديتين في المنتصف أكبر حجماً؟
+          </h3>
+          <svg viewBox="0 0 320 140" className="w-full h-auto mb-3 bg-[#faf9f6] rounded-xl border border-gray-200">
+            {renderRing(85, 70, 6, 46, 20)}
+            {renderRing(235, 70, 8, 30, 7)}
+            {/* EXACT identical central circles */}
+            <circle
+              cx={submitted ? 132 : 85}
+              cy={70}
+              r={18}
+              fill="#F58DB5"
+              style={{ transition: 'cx 0.9s cubic-bezier(0.22,1,0.36,1)' }}
+            />
+            <circle
+              cx={submitted ? 188 : 235}
+              cy={70}
+              r={18}
+              fill="#F58DB5"
+              style={{ transition: 'cx 0.9s cubic-bezier(0.22,1,0.36,1)' }}
+            />
+          </svg>
+          <div className="grid grid-cols-3 gap-2">
+            {['الدائرة الأولى', 'الدائرة الثانية', 'متساويتان'].map(opt => (
+              <button
+                key={opt}
+                disabled={submitted}
+                onClick={() => handlePick(opt)}
+                className={`p-2.5 rounded-xl font-bold text-xs border-2 transition ${
+                  submitted
+                    ? opt === 'متساويتان' ? 'bg-[#8ACB79] text-white border-[#67a657]' : selected === opt ? 'bg-[#FFAA80]/40 border-[#FFAA80]' : 'bg-white border-gray-200'
+                    : 'btn-ivory'
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="الدائرتان متساويتان تماماً! أحياناً يؤثر ما يحيط بالأشياء في الطريقة التي ندرك بها أحجامها (خدعة إبينغهاوس)."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C14: صندوق المعمول الغامض
+    const Challenge14 = ({ onComplete, saved }) => {
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === 'خليط';
+
+      const handlePick = (box) => {
+        if (submitted) return;
+        setSelected(box);
+        onComplete('c14', box === 'خليط' ? 1 : 0, { answer: box });
+      };
+
+      const revealedContent = { 'خليط': 'تمر فقط', 'فستق': 'خليط', 'تمر': 'فستق فقط' };
+
+      return (
+        <div>
+          <p className="text-xs font-semibold text-[#355B60]/85 mb-2 leading-relaxed">
+            جميع الملصقات خاطئة. أحد الصناديق به معمول التمر فقط، والثاني فستق فقط، والثالث خليط.
+          </p>
+          <h3 className="text-base font-bold text-[#355B60] mb-3">
+            من أي صندوق تسحبين قطعة واحدة لتتمكني من معرفة محتويات الصناديق الثلاثة؟
+          </h3>
+          <div className="grid grid-cols-3 gap-2.5">
+            {['تمر', 'فستق', 'خليط'].map(box => (
+              <button
+                key={box}
+                disabled={submitted}
+                onClick={() => handlePick(box)}
+                className={`p-3 rounded-2xl border-2 flex flex-col items-center justify-center transition min-h-[100px] ${
+                  submitted
+                    ? box === 'خليط' ? 'bg-[#8ACB79] text-white border-[#67a657]' : 'bg-white border-gray-200 text-[#355B60]'
+                    : 'btn-ivory hover:scale-105'
+                }`}
+              >
+                <span className="text-3xl mb-1">{submitted && box === 'خليط' ? '📦✨' : '🎁'}</span>
+                <span className="font-bold text-sm">ملصق: {box}</span>
+                {submitted && (
+                  <span className="text-[11px] mt-1 font-extrabold bg-white/80 text-[#355B60] px-2 py-0.5 rounded-full">
+                    {revealedContent[box]}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="لأن جميع الملصقات خاطئة، فالصندوق المكتوب عليه «خليط» يحتوي نوعاً واحداً فقط (تمر مثلاً)، ومنه نستنتج أن «فستق» هو الخليط، و«تمر» هو الفستق!"
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C15: كم معايدة؟ (15 handshake lines)
+    const Challenge15 = ({ onComplete, saved }) => {
+      const [selected, setSelected] = useState(saved?.answer || null);
+      const submitted = Boolean(saved) || selected !== null;
+      const isCorrect = (saved?.answer ?? selected) === 15;
+
+      const pts = Array.from({ length: 6 }).map((_, i) => {
+        const a = (i * 2 * Math.PI) / 6 - Math.PI / 2;
+        return { x: 100 + Math.cos(a) * 68, y: 100 + Math.sin(a) * 68 };
+      });
+      const lines = [];
+      for (let i = 0; i < 6; i++) {
+        for (let j = i + 1; j < 6; j++) {
+          lines.push([pts[i], pts[j]]);
+        }
+      }
+
+      const handlePick = (n) => {
+        if (submitted) return;
+        setSelected(n);
+        onComplete('c15', n === 15 ? 1 : 0, { answer: n });
+      };
+
+      return (
+        <div>
+          <h3 className="text-base font-bold text-[#355B60] mb-3 leading-relaxed">
+            التقت ست صديقات في العيد، وصافحت كل واحدة منهن كل صديقة أخرى مرة واحدة فقط. كم مصافحة حدثت؟
+          </h3>
+          {submitted && (
+            <div className="bg-white rounded-2xl p-2 border border-[#E4BD70] mb-3">
+              <svg viewBox="0 0 200 200" className="w-40 h-40 mx-auto">
+                {lines.map(([a, b], idx) => (
+                  <line key={idx} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#55CFC5" strokeWidth="1.8" strokeOpacity="0.85" />
+                ))}
+                {pts.map((p, idx) => (
+                  <circle key={idx} cx={p.x} cy={p.y} r="10" fill="#F58DB5" stroke="#fff" strokeWidth="2" />
+                ))}
+              </svg>
+              <p className="text-center font-extrabold text-[#355B60] text-sm">٦ × ٥ ÷ ٢ = ١٥</p>
+            </div>
+          )}
+          <div className="grid grid-cols-4 gap-2">
+            {[12, 15, 18, 30].map(n => (
+              <button
+                key={n}
+                disabled={submitted}
+                onClick={() => handlePick(n)}
+                className={`p-3 rounded-xl font-bold text-base border-2 transition ${
+                  submitted
+                    ? n === 15 ? 'bg-[#8ACB79] text-white border-[#67a657]' : selected === n ? 'bg-[#FFAA80]/40 border-[#FFAA80]' : 'bg-white/60 border-gray-200'
+                    : 'btn-ivory'
+                }`}
+              >
+                {toArabicDigits(n)}
+              </button>
+            ))}
+          </div>
+          {submitted && (
+            <FeedbackBox
+              isCorrect={isCorrect}
+              text="الإجابة ١٥ مصافحة. قسمنا الناتج على اثنين لأن كل مصافحة تجمع صديقتين وتُحسب مرة واحدة فقط."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // C16: الألوان المشاغبة (Stroop 5 trials, max 1 star if >=4 correct)
+    const Challenge16 = ({ onComplete, saved }) => {
+      const trials = [
+        { word: 'أحمر', ink: '#2563eb', answer: 'أزرق', choices: ['أحمر', 'أزرق', 'أخضر', 'بنفسجي'] },
+        { word: 'أزرق', ink: '#16a34a', answer: 'أخضر', choices: ['أزرق', 'أصفر', 'أخضر', 'أحمر'] },
+        { word: 'أخضر', ink: '#dc2626', answer: 'أحمر', choices: ['أخضر', 'أحمر', 'أزرق', 'بنفسجي'] },
+        { word: 'أصفر', ink: '#7c3aed', answer: 'بنفسجي', choices: ['أصفر', 'أحمر', 'أخضر', 'بنفسجي'] },
+        { word: 'بنفسجي', ink: '#2563eb', answer: 'أزرق', choices: ['بنفسجي', 'أزرق', 'أصفر', 'أحمر'] },
+      ];
+      const [step, setStep] = useState(saved ? 5 : 0);
+      const [correctCount, setCorrectCount] = useState(saved?.correctCount || 0);
+      const [trialFeedback, setTrialFeedback] = useState(null);
+
+      const handleAnswer = (choice) => {
+        if (trialFeedback !== null || step >= 5) return;
+        const ok = choice === trials[step].answer;
+        setTrialFeedback(ok ? 'صحيح!' : `اللون هو: ${trials[step].answer}`);
+        const newCount = correctCount + (ok ? 1 : 0);
+        setCorrectCount(newCount);
+        setTimeout(() => {
+          setTrialFeedback(null);
+          if (step === 4) {
+            setStep(5);
+            onComplete('c16', newCount >= 4 ? 1 : 0, { correctCount: newCount });
+          } else {
+            setStep(step + 1);
+          }
+        }, 650);
+      };
+
+      return (
+        <div className="bg-white rounded-2xl p-4">
+          <h3 className="text-base font-bold text-[#355B60] mb-1">
+            اختاري لون الحبر الذي كُتبت به الكلمة، وليس معنى الكلمة نفسها:
+          </h3>
+          {step < 5 ? (
+            <>
+              <div className="text-xs text-[#355B60]/70 mb-2">
+                المحاولة {toArabicDigits(step + 1)} من ٥
+              </div>
+              <div className="py-6 text-center rounded-2xl border-2 border-gray-200 bg-white mb-3">
+                <span className="text-4xl font-extrabold" style={{ color: trials[step].ink }}>
+                  {trials[step].word}
+                </span>
+              </div>
+              {trialFeedback ? (
+                <div className="text-center font-bold py-2 text-[#355B60] bg-[#FFF4DC] rounded-xl">
+                  {trialFeedback}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2.5">
+                  {trials[step].choices.map(c => (
+                    <button key={c} onClick={() => handleAnswer(c)} className="btn-ivory p-3 rounded-xl font-bold text-sm">
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <FeedbackBox
+              isCorrect={correctCount >= 4}
+              title={`أصبتِ ${toArabicDigits(correctCount)} من ٥ محاولات!`}
+              text="قد تتنافس القراءة التلقائية للكلمة مع قدرتنا على تحديد لونها، وهذا ما يُعرف بتأثير ستروب."
+            />
+          )}
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // 5. MAIN APPLICATION
+    // =========================================================================
+    function App() {
+      const [assets, setAssets] = useState(INITIAL_ASSET_MAP);
+      const [screen, setScreen] = useState('welcome'); // welcome | map | station | stationComplete | gift
+      const [activeStationId, setActiveStationId] = useState(null);
+      const [activeChallengeIdx, setActiveChallengeIdx] = useState(0);
+      const [progress, setProgress] = useState(() => {
+        const v2 = storage.get('zadi_land_progress_v2', null);
+        if (v2) return v2;
+        // Migrate valid progress from Stations 2, 3, and 4 while dropping obsolete Station 1 IDs
+        const v1 = storage.get('zadi_land_progress_v1', {});
+        const validOther = {};
+        ['c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c16'].forEach(id => {
+          if (v1[id]) validOther[id] = v1[id];
+        });
+        return validOther;
+      });
+      const [showAssetsModal, setShowAssetsModal] = useState(false);
+      const [showSourcesModal, setShowSourcesModal] = useState(false);
+      const [showRestartConfirm, setShowRestartConfirm] = useState(false);
+      const [confetti, setConfetti] = useState(false);
+      const [feedbackState, setFeedbackState] = useState({ q1: '', q2: '', submitted: false });
+
+      // Save progress safely (versioned v2 key)
+      useEffect(() => {
+        storage.set('zadi_land_progress_v2', progress);
+      }, [progress]);
+
+      const totalStars = useMemo(
+        () => Object.values(progress).reduce((sum, ch) => sum + (ch.score || 0), 0),
+        [progress]
+      );
+
+      const completedStations = useMemo(
+        () => STATIONS.filter(st => st.challenges.every(cid => Boolean(progress[cid]))),
+        [progress]
+      );
+
+      const allDone = completedStations.length === 4;
+
+      const fireConfetti = () => {
+        setConfetti(true);
+        setTimeout(() => setConfetti(false), 3000);
+      };
+
+      const handleChallengeComplete = useCallback((challengeId, score, data) => {
+        setProgress(prev => {
+          if (prev[challengeId]) return prev; // Prevent duplicate scoring
+          return { ...prev, [challengeId]: { score, ...data } };
+        });
+        if (score > 0) fireConfetti();
+      }, []);
+
+      const handleAssetUpload = (key, file) => {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        setAssets(prev => ({
+          ...prev,
+          [key]: { ...prev[key], customUrl: url }
+        }));
+      };
+
+      const handleAssetUrlChange = (key, newUrl) => {
+        setAssets(prev => ({
+          ...prev,
+          [key]: { ...prev[key], url: newUrl.trim(), customUrl: '' }
+        }));
+      };
+
+      const openStation = (stationId) => {
+        const st = STATIONS.find(s => s.id === stationId);
+        if (!st) return;
+        setActiveStationId(stationId);
+        const firstUnfinished = st.challenges.findIndex(cid => !progress[cid]);
+        setActiveChallengeIdx(firstUnfinished === -1 ? 0 : firstUnfinished);
+        setScreen('station');
+      };
+
+      const activeStation = STATIONS.find(s => s.id === activeStationId);
+      const currentChallengeId = activeStation?.challenges[activeChallengeIdx];
+
+      const renderChallenge = () => {
+        const saved = progress[currentChallengeId];
+        const props = { onComplete: handleChallengeComplete, saved, assets };
+        switch (currentChallengeId) {
+          case 'c1': return <Challenge1 {...props} />;
+          case 'c2': return <Challenge2 {...props} />;
+          case 'c3': return <Challenge3 {...props} />;
+          case 'c4': return <Challenge4 {...props} />;
+          case 'c7': return <Challenge7 {...props} />;
+          case 'c8': return <Challenge8 {...props} />;
+          case 'c9': return <Challenge9 {...props} />;
+          case 'c10': return <Challenge10 {...props} />;
+          case 'c11': return <Challenge11 {...props} />;
+          case 'c12': return <Challenge12 {...props} />;
+          case 'c13': return <Challenge13 {...props} />;
+          case 'c14': return <Challenge14 {...props} />;
+          case 'c15': return <Challenge15 {...props} />;
+          case 'c16': return <Challenge16 {...props} />;
+          default: return null;
+        }
+      };
+
+      const currentBgKey =
+        screen === 'station' || screen === 'stationComplete'
+          ? activeStation?.bgKey
+          : 'zadi-main-mobile';
+      const currentBgInfo = assets[currentBgKey] || assets['zadi-main-mobile'];
+      const currentBgUrl = currentBgInfo.customUrl || currentBgInfo.url;
+
+      const handleReset = () => {
+        setProgress({});
+        setFeedbackState({ q1: '', q2: '', submitted: false });
+        setShowRestartConfirm(false);
+        setScreen('welcome');
+      };
+
+      const getGiftMessage = () => {
+        if (totalStars >= 13) return 'ما أجمل رحلتكِ! جمعتِ الكثير من النجوم، وفتحتِ أبواباً جديدة للمعرفة. دمتِ شغوفة بالدهشة والاكتشاف.';
+        if (totalStars >= 9) return 'رحلة جميلة، ونجوم مضيئة، واكتشافات تستحق أن تبقى معكِ. شكراً لأنكِ شاركتِنا فرحة العيد.';
+        return 'كم من معلومة جديدة حملتها رحلتكِ! نرجو أن تكون هذه المغامرة قد أضافت إلى عيدكِ شيئاً من المعرفة والبهجة.';
+      };
+
+      return (
+        <div className="relative min-h-screen w-full flex flex-col items-center justify-start bg-[#e9f6f5]">
+          <ConfettiBurst active={confetti} />
+
+          {/* Blurred Desktop Background Extension */}
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-0 pointer-events-none"
+            style={{
+              background: currentBgInfo.fallbackGrad,
+              backgroundImage: currentBgUrl ? `url("${currentBgUrl}")` : currentBgInfo.fallbackGrad,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              filter: 'blur(26px) brightness(0.95)',
+              transform: 'scale(1.1)',
+              opacity: 0.75
+            }}
+          />
+
+          {/* Main Portrait-First Container */}
+          <main className="relative z-10 w-full max-w-[460px] min-h-screen flex flex-col shadow-2xl overflow-hidden"
+            style={{
+              background: currentBgInfo.fallbackGrad
+            }}
+          >
+            {/* True Full-Frame Background Image */}
+            {currentBgUrl && (
+              <img
+                src={currentBgUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none z-0"
+              />
+            )}
+            <div className="relative z-10 flex-1 flex flex-col w-full">
+            {/* Top Utility Bar */}
+            <header className="flex items-center justify-between px-3 py-2.5 bg-white/80 backdrop-blur-md border-b border-[#E4BD70]/50">
+              <div className="flex items-center gap-2 text-xs font-extrabold text-[#355B60]">
+                <span className="bg-[#FFF4DC] border border-[#E4BD70] px-2.5 py-1 rounded-full">
+                  ⭐ النجوم: {toArabicDigits(totalStars)} / ١٦
+                </span>
+                <span className="bg-[#eefaf0] border border-[#8ACB79] px-2.5 py-1 rounded-full">
+                  المحطات: {toArabicDigits(completedStations.length)} / ٤
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => setShowSourcesModal(true)}
+                  title="مصادر المعرفة"
+                  aria-label="مصادر المعرفة"
+                  className="w-9 h-9 rounded-full bg-[#e9f6f5] border border-[#55CFC5] flex items-center justify-center text-sm"
+                >
+                  📚
+                </button>
+              </div>
+            </header>
+
+            {/* ================= WELCOME SCREEN ================= */}
+            {screen === 'welcome' && (
+              <section className="flex-1 flex flex-col items-center justify-center p-5 text-center animate-pop">
+                <div className="glass-ivory rounded-3xl p-6 w-full">
+                  <LogoBadge assets={assets} className="mb-4" />
+                  <h1 className="text-3xl font-extrabold text-[#355B60] mb-1">
+                    أهلاً بكِ في زادي لاند!
+                  </h1>
+                  <p className="font-diwani text-2xl text-[#c25580] font-bold mb-4">
+                    للدهشة أبواب... وللبهجة حكايات
+                  </p>
+                  <p className="text-sm leading-relaxed text-[#355B60] font-medium mb-6">
+                    في هذا العيد، أعددنا لكِ رحلة مختلفة؛ أربع محطات، وأسرار تستحق الاكتشاف، وتحديات ممتعة، وعيدية تنتظركِ في نهاية المغامرة.
+                  </p>
+                  <button
+                    onClick={() => setScreen('map')}
+                    className="btn-3d btn-turquoise w-full rounded-2xl text-lg font-extrabold py-3 animate-pulse-gold"
+                  >
+                    ابدئي المغامرة ✨
+                  </button>
+                </div>
+              </section>
+            )}
+
+            {/* ================= MAIN FESTIVAL MAP ================= */}
+            {screen === 'map' && (
+              <section className="flex-1 flex flex-col p-4 animate-pop">
+                <div className="text-center mb-3 bg-white/80 backdrop-blur-sm rounded-2xl py-2 px-4 border border-[#E4BD70]/60">
+                  <h2 className="text-lg font-extrabold text-[#355B60]">اختاري محطتكِ التالية</h2>
+                </div>
+
+                {/* 4 Interactive Station Cards over the map */}
+                <div className="grid grid-cols-2 gap-3 my-auto">
+                  {STATIONS.map(st => {
+                    const doneCount = st.challenges.filter(cid => Boolean(progress[cid])).length;
+                    const isDone = doneCount === st.challenges.length;
+                    const statusLabel = isDone ? 'اكتملت المحطة' : doneCount > 0 ? 'قيد الاستكشاف' : 'لم تبدأ بعد';
+                    return (
+                      <button
+                        key={st.id}
+                        onClick={() => openStation(st.id)}
+                        className="glass-ivory rounded-2xl p-3 text-right flex flex-col justify-between transition hover:scale-[1.02] min-h-[152px] relative"
+                        style={{ borderColor: st.accent }}
+                      >
+                        {isDone && (
+                          <span className="absolute -top-2 -left-2 w-7 h-7 rounded-full bg-[#E4BD70] text-white flex items-center justify-center font-bold shadow border-2 border-white">
+                            ✓
+                          </span>
+                        )}
+                        <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white mb-2 shadow"
+                          style={{ backgroundColor: st.color }}>
+                          {st.icon}
+                        </div>
+                        <div>
+                          <h3 className="font-extrabold text-sm text-[#355B60] leading-snug mb-1">{st.title}</h3>
+                          <p className="text-[11px] text-[#355B60]/80 leading-snug mb-2">{st.subtitle}</p>
+                        </div>
+                        <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full w-fit ${
+                          isDone ? 'bg-[#8ACB79] text-white' : doneCount > 0 ? 'bg-[#FFDB65] text-[#355B60]' : 'bg-[#FFF4DC] text-[#355B60]'
+                        }`}>
+                          {statusLabel} ({toArabicDigits(doneCount)}/{toArabicDigits(st.challenges.length)})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Central Eid Gift Box */}
+                <div className="mt-4 text-center">
+                  <button
+                    onClick={() => { if (allDone) { setScreen('gift'); fireConfetti(); } }}
+                    disabled={!allDone}
+                    className={`w-full rounded-2xl p-3.5 font-extrabold text-base flex items-center justify-center gap-2 transition ${
+                      allDone ? 'btn-3d btn-pink animate-pulse-gold' : 'glass-ivory opacity-90 cursor-not-allowed text-[#355B60]'
+                    }`}
+                  >
+                    <span className="text-2xl animate-float">🎁</span>
+                    <span>{allDone ? 'افتحي عيديتكِ الآن!' : 'عيديتكِ بانتظاركِ (أكملي المحطات الأربع)'}</span>
+                  </button>
+                </div>
+
+                <div className="mt-3 text-center">
+                  <button onClick={() => setShowRestartConfirm(true)} className="text-xs underline font-semibold bg-white/75 px-3 py-1 rounded-full text-[#355B60]">
+                    إعادة بدء المغامرة
+                  </button>
+                </div>
+              </section>
+            )}
+
+            {/* ================= STATION GAMEPLAY ================= */}
+            {screen === 'station' && activeStation && (
+              <section className="flex-1 flex flex-col p-4 animate-pop">
+                <div className="flex items-center justify-between mb-3 bg-white/85 rounded-2xl p-2.5 border border-[#E4BD70]/60">
+                  <button
+                    onClick={() => setScreen('map')}
+                    className="btn-ivory px-3 py-1.5 rounded-xl text-xs font-bold"
+                  >
+                    ← الساحة
+                  </button>
+                  <div className="text-center">
+                    <h2 className="font-extrabold text-sm text-[#355B60]">{activeStation.title}</h2>
+                    <span className="text-[11px] text-[#355B60]/80">
+                      تحدي {toArabicDigits(activeChallengeIdx + 1)} من {toArabicDigits(activeStation.challenges.length)}
+                    </span>
+                  </div>
+                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white" style={{ backgroundColor: activeStation.color }}>
+                    {activeStation.icon}
+                  </div>
+                </div>
+
+                <div className="glass-ivory rounded-3xl p-4 my-auto">
+                  {renderChallenge()}
+                </div>
+
+                {Boolean(progress[currentChallengeId]) && (
+                  <div className="mt-3">
+                    <button
+                      onClick={() => {
+                        if (activeChallengeIdx < activeStation.challenges.length - 1) {
+                          setActiveChallengeIdx(activeChallengeIdx + 1);
+                        } else {
+                          setScreen('stationComplete');
+                          fireConfetti();
+                        }
+                      }}
+                      className="btn-3d btn-turquoise w-full rounded-2xl font-extrabold text-base"
+                    >
+                      {activeChallengeIdx < activeStation.challenges.length - 1 ? 'التحدي التالي ←' : 'إنهاء المحطة ✨'}
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* ================= STATION COMPLETE ================= */}
+            {screen === 'stationComplete' && activeStation && (
+              <section className="flex-1 flex flex-col items-center justify-center p-5 text-center animate-pop">
+                <div className="glass-ivory rounded-3xl p-6 w-full">
+                  <div className="text-5xl mb-2 animate-float">🌟</div>
+                  <h2 className="text-2xl font-extrabold text-[#355B60] mb-1">أتممتِ المحطة!</h2>
+                  <p className="font-bold text-base mb-3" style={{ color: '#c25580' }}>{activeStation.title}</p>
+                  <p className="text-sm text-[#355B60] leading-relaxed mb-5 bg-white/80 p-3 rounded-2xl border border-[#E4BD70]/60">
+                    {activeStation.completionMsg}
+                  </p>
+                  <button
+                    onClick={() => setScreen('map')}
+                    className="btn-3d btn-turquoise w-full rounded-2xl font-extrabold text-base"
+                  >
+                    لنواصل المغامرة
+                  </button>
+                </div>
+              </section>
+            )}
+
+            {/* ================= FINAL CELEBRATION & EID GIFT ================= */}
+            {screen === 'gift' && (
+              <section className="flex-1 flex flex-col p-4 animate-pop overflow-y-auto">
+                <div className="glass-ivory rounded-3xl p-5 text-center mb-4">
+                  <LogoBadge assets={assets} className="mb-3" />
+                  <h2 className="text-2xl font-extrabold text-[#355B60] mb-1">
+                    انتهت المغامرة... وبقيت البهجة!
+                  </h2>
+                  <div className="flex justify-center gap-2 my-3 text-xs font-extrabold">
+                    <span className="bg-[#eefaf0] border border-[#8ACB79] px-3 py-1 rounded-full">المحطات المكتملة: ٤ / ٤</span>
+                    <span className="bg-[#FFF4DC] border border-[#E4BD70] px-3 py-1 rounded-full">نجومكِ: {toArabicDigits(totalStars)} / ١٦</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#355B60] font-medium mb-4">
+                    {getGiftMessage()}
+                  </p>
+
+                  <h3 className="font-diwani text-2xl font-bold text-[#c25580] mb-2">من زادي... عيدية تبقى معكِ</h3>
+                  <div className="rounded-2xl overflow-hidden border-2 border-[#E4BD70] bg-[#FFF4DC] p-2 mb-3">
+                    <SmartImage
+                      assetKey="zadi-gift-01"
+                      assets={assets}
+                      className="w-full max-w-[230px] mx-auto rounded-xl object-cover"
+                      fallbackIcon="🎁"
+                    />
+                    <p className="font-bold text-sm mt-2 text-[#355B60]">في رحاب البهجة</p>
+                    <p className="font-diwani text-lg text-[#355B60] mt-1">
+                      ﴿قُلْ بِفَضْلِ اللَّهِ وَبِرَحْمَتِهِ فَبِذَٰلِكَ فَلْيَفْرَحُوا﴾
+                    </p>
+                    <p className="text-xs text-[#355B60]/80">صدق الله العظيم — سورة يونس، من الآية 58</p>
+                  </div>
+
+                  <a
+                    href={assets['zadi-gift-01'].customUrl || assets['zadi-gift-01'].url || '#'}
+                    download="zadi-gift-01.jpeg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`btn-3d btn-pink w-full rounded-2xl font-extrabold text-base mb-3 ${
+                      !(assets['zadi-gift-01'].customUrl || assets['zadi-gift-01'].url) ? 'opacity-60 pointer-events-none' : ''
+                    }`}
+                  >
+                    احفظي عيديتكِ 🎁
+                  </a>
+
+                  <p className="text-xs font-bold text-[#355B60]/90">
+                    كل عام وأنتِ إلى الله أقرب.
+                  </p>
+                </div>
+
+                {/* Optional Feedback Form */}
+                <div className="glass-ivory rounded-3xl p-4 text-right mb-4">
+                  <h4 className="font-extrabold text-sm text-[#355B60] mb-2">شاركينا رأيكِ (اختياري)</h4>
+                  {feedbackState.submitted ? (
+                    <p className="text-sm font-bold text-[#285234] bg-[#eefaf0] p-3 rounded-xl border border-[#8ACB79] text-center">
+                      شكراً لأنكِ ساهمتِ في تطوير مغامرات زادي القادمة.
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-xs font-bold mb-1.5">1. هل اكتشفتِ خلال رحلتكِ معلومات جديدة لم تكوني تعرفينها؟</p>
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        {['نعم، اكتشفت الكثير', 'نعم، بعض المعلومات', 'لم أكتشف معلومات جديدة'].map(o => (
+                          <button
+                            key={o}
+                            onClick={() => setFeedbackState(s => ({ ...s, q1: o }))}
+                            className={`text-[11px] font-bold px-2.5 py-1.5 rounded-xl border ${feedbackState.q1 === o ? 'bg-[#55CFC5] text-white border-[#3da39a]' : 'bg-white border-gray-200'}`}
+                          >
+                            {o}
+                          </button>
+                        ))}
+                      </div>
+                      <p className="text-xs font-bold mb-1.5">2. هل تحبين أن تعود زادي بمغامرات إلكترونية مشابهة؟</p>
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        {['بالتأكيد', 'ربما', 'لا'].map(o => (
+                          <button
+                            key={o}
+                            onClick={() => setFeedbackState(s => ({ ...s, q2: o }))}
+                            className={`text-[11px] font-bold px-2.5 py-1.5 rounded-xl border ${feedbackState.q2 === o ? 'bg-[#F58DB5] text-white border-[#c25580]' : 'bg-white border-gray-200'}`}
+                          >
+                            {o}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => {
+                            storage.set('zadi_land_feedback', { ...feedbackState, at: new Date().toISOString() });
+                            setFeedbackState(s => ({ ...s, submitted: true }));
+                          }}
+                          className="btn-3d btn-turquoise flex-1 rounded-xl text-xs font-bold min-h-[40px]"
+                        >
+                          إرسال الإجابات
+                        </button>
+                        <button
+                          onClick={() => setScreen('map')}
+                          className="btn-3d btn-ivory px-3 rounded-xl text-xs font-bold min-h-[40px]"
+                        >
+                          العودة
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* Footer */}
+            <footer className="mt-auto text-center py-2 px-3 bg-white/75 backdrop-blur-sm border-t border-[#E4BD70]/40 text-[11px] font-bold text-[#355B60]">
+              إحدى مبادرات مجلة ملتقى زادي
+            </footer>
+            </div>
+          </main>
+
+          {/* ================= SOURCES MODAL ================= */}
+          {showSourcesModal && (
+            <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-md w-full max-h-[85vh] overflow-y-auto p-5 text-right border-2 border-[#55CFC5]">
+                <div className="flex justify-between items-center mb-3">
+                  <h3 className="font-extrabold text-base text-[#355B60]">مصادر المعرفة</h3>
+                  <button onClick={() => setShowSourcesModal(false)} className="w-8 h-8 rounded-full bg-gray-100 font-bold">×</button>
+                </div>
+                <ul className="space-y-2 text-xs text-[#355B60]">
+                  {SOURCES_LIST.map((s, i) => (
+                    <li key={i} className="p-2.5 rounded-xl bg-[#e9f6f5]/60 border border-[#55CFC5]/30">
+                      <strong className="block mb-0.5">{s.title}</strong>
+                      <span className="opacity-80">{s.ref}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+
+          {/* ================= RESTART CONFIRM MODAL ================= */}
+          {showRestartConfirm && (
+            <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-xs w-full p-5 text-center border-2 border-[#F58DB5]">
+                <p className="font-bold text-sm text-[#355B60] mb-4">
+                  هل ترغبين في بدء مغامرة جديدة؟ سيُعاد ضبط تقدمكِ الحالي.
+                </p>
+                <div className="flex gap-2">
+                  <button onClick={handleReset} className="btn-3d btn-pink flex-1 rounded-xl text-sm font-bold min-h-[42px]">
+                    نعم، ابدئي
+                  </button>
+                  <button onClick={() => setShowRestartConfirm(false)} className="btn-3d btn-ivory flex-1 rounded-xl text-sm font-bold min-h-[42px]">
+                    إلغاء
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
