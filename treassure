@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>جزيرة الكنز | رحلة في أرشيف مجلة زادي</title>
+  <meta name="description" content="رحلة تفاعلية عبر أرشيف مجلة زادي احتفاءً بالعدد 200 من المعرفة والإلهام" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      --deep-turquoise: #218E92;
+      --soft-turquoise: #83D1CA;
+      --parchment: #F4E5C5;
+      --ivory: #FFF9ED;
+      --gold: #D5B574;
+      --walnut: #795537;
+      --walnut-dark: #4A321F;
+      --emerald: #86B69A;
+      --rose: #DCA5AC;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      color: var(--walnut-dark);
+      background: radial-gradient(circle at top, #83D1CA 0%, #218E92 55%, #165e61 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-manuscript {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+    }
+
+    /* Antique Parchment Card */
+    .parchment-card {
+      background: linear-gradient(145deg, #FFF9ED 0%, #F4E5C5 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(74, 50, 31, 0.22), inset 0 0 24px rgba(213, 181, 116, 0.22);
+    }
+
+    /* Tactile Buttons */
+    .btn-adventure {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      cursor: pointer;
+    }
+    .btn-adventure:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #2ca3a7 0%, #218E92 100%);
+      color: #FFF9ED;
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 0 #155c5e, 0 8px 18px rgba(33, 142, 146, 0.35);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #e7cb8f 0%, #c9a157 100%);
+      color: var(--walnut-dark);
+      border: 2px solid #FFF9ED;
+      box-shadow: 0 4px 0 #8d6d31, 0 8px 18px rgba(121, 85, 55, 0.28);
+    }
+    .btn-ivory {
+      background: linear-gradient(180deg, #FFF9ED 0%, #F4E5C5 100%);
+      color: var(--walnut-dark);
+      border: 2px solid var(--gold);
+      box-shadow: 0 3px 0 #b89859;
+    }
+
+    /* Map Marker Pulse */
+    @keyframes markerGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(213, 181, 116, 0.85); }
+      50% { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 0 0 10px rgba(213, 181, 116, 0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes waterStream {
+      0% { stroke-dashoffset: 40; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+
+    .animate-marker-glow { animation: markerGlow 2.4s infinite; }
+    .animate-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .water-dash { stroke-dasharray: 8 6; animation: waterStream 0.8s linear infinite; }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 120;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marker-glow, .animate-pop, .water-dash, .confetti-piece { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--deep-turquoise);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(213, 181, 116, 0.7); border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useCallback } = React;
+
+    // =========================================================================
+    // 1. CENTRALIZED ASSET CONFIGURATION (Only 3 external visual assets)
+    // =========================================================================
+    const DEFAULT_ASSETS = {
+      MAP_IMAGE: {
+        key: 'MAP_IMAGE',
+        label: 'صورة خريطة جزيرة الكنز',
+        url: 'https://raw.githubusercontent.com/safhat-land/zadi-land-assets/main/Gemini_Generated_Image_1ea4a713a3fe23b8.jpeg',
+        customUrl: '',
+        alt: 'خريطة جزيرة الكنز - رحلة في أرشيف مجلة زادي'
+      },
+      FINAL_TREASURE_IMAGE: {
+        key: 'FINAL_TREASURE_IMAGE',
+        label: 'صورة الكنز الختامي (العدد 200)',
+        url: '',
+        customUrl: '',
+        alt: 'الكنز الختامي للاحتفال بالعدد 200 من مجلة زادي'
+      },
+      ZADI_LOGO: {
+        key: 'ZADI_LOGO',
+        label: 'شعار مجلة زادي الأصلي',
+        url: '',
+        customUrl: '',
+        alt: 'شعار مجلة زادي'
+      }
+    };
+
+    const STORAGE_KEY = 'zadi_treasure_island_200_v1';
+
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch {}
+      }
+    };
+
+    const toArabicDigits = (n) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+
+    const normalizeArabic = (str = '') =>
+      String(str)
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '') // diacritics & tatweel
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    const CORRECT_FEEDBACK = [
+      'رائع! اكتشفتِ سراً جديداً.',
+      'أحسنتِ يا مستكشفة الكنوز!',
+      'جوهرة معرفية جديدة في حقيبتكِ.',
+      'ها قد انكشف السر!'
+    ];
+
+    const INCORRECT_FEEDBACK = [
+      'ما زال السر ينتظر اكتشافكِ، حاولي مجدداً.',
+      'اقتربتِ من الكنز، فكري مرة أخرى.',
+      'لكل اكتشاف رحلة، جربي من جديد.'
+    ];
+
+    const pickMsg = (arr, seed = 0) => arr[Math.abs(seed) % arr.length];
+
+    // =========================================================================
+    // 2. CENTRALIZED CHALLENGE CONFIGURATION (9 TREASURES)
+    // =========================================================================
+    const WORD_SEARCH_GRID = [
+      ['ه', 'ا', 'ل', 'س', 'و', 'ا', 'ك'],
+      ['د', 'ة', 'و', 'ج', 'ع', 'ل', 'ا'],
+      ['ي', 'ل', 'ع', 'ن', 'ت', 'ل', 'ا'],
+      ['ا', 'ل', 'م', 'ش', 'ي', 'ن', 'ب'],
+      ['ا', 'ل', 'ق', 'ر', 'آ', 'ن', 'ي'],
+      ['ا', 'ل', 'ت', 'ي', 'ا', 'م', 'ن']
+    ];
+
+    const WORD_SEARCH_WORDS = [
+      { id: 'w1', word: 'السواك', clue: 'مطهرة للفم مرضاة للرب.', start: [0, 1], end: [0, 6] },
+      { id: 'w2', word: 'العجوة', clue: 'نوع من التمر ورد ذكره في السنة النبوية.', start: [1, 6], end: [1, 1] },
+      { id: 'w3', word: 'التنعل', clue: 'ارتداء النعلين.', start: [2, 6], end: [2, 1] },
+      { id: 'w4', word: 'مشي', clue: 'من تفاصيل الهدي النبوي في الحركة والسير.', start: [3, 2], end: [3, 4] },
+      { id: 'w5', word: 'القرآن', clue: 'وصفت السيدة عائشة رضي الله عنها خُلُق النبي ﷺ بأنه كان خُلُقه القرآن.', start: [4, 0], end: [4, 5] },
+      { id: 'w6', word: 'التيامن', clue: 'البدء باليمين في مواضع من الهدي النبوي.', start: [5, 0], end: [5, 6] }
+    ];
+
+    const CHALLENGES = [
+      {
+        id: 't1',
+        number: 1,
+        title: 'مهندسة النهضة',
+        type: 'multiselect-bricks',
+        question: 'ما الوسائل الثلاث التي يرى الدكتور راغب السرجاني أن رمضان يحقق من خلالها بناء الأمة الإسلامية؟',
+        options: ['التزكية', 'التربية', 'التكافل', 'التنقية', 'التمكين', 'التميز'],
+        correctAnswers: ['التنقية', 'التميز', 'التربية'],
+        hint: 'يتحدث الكاتب عن ثلاث عمليات تُعيد بناء الفرد والأمة: تنقية الصف، والتميز، والتربية.',
+        issueNumber: null,
+        archiveUrl: null,
+        sourceNote: 'كتاب رمضان وبناء الأمة، للدكتور راغب السرجاني.',
+        educationalFeedback: 'يرى الدكتور راغب السرجاني أن رمضان فرصة لبناء الأمة من خلال التنقية والتميز والتربية، بما يحمله الشهر من فرص للمراجعة والارتقاء والعمل.',
+        reward: { label: 'جوهرة النهضة', color: '#218E92' },
+        hotspotPosition: { x: 42, y: 78 }
+      },
+      {
+        id: 't2',
+        number: 2,
+        title: 'على خُطى الحبيب ﷺ',
+        type: 'wordsearch',
+        question: 'ابحثي عن الكلمات المرتبطة بهدي النبي ﷺ، ثم اكتشفي العبارة التي تخفيها الحروف المتبقية.',
+        options: WORD_SEARCH_WORDS,
+        correctAnswers: WORD_SEARCH_WORDS.map(w => w.word),
+        hint: 'تأملي تفاصيل الحياة اليومية: الطعام، والنظافة، واللباس، والحركة، والأخلاق.',
+        issueNumber: null,
+        archiveUrl: null,
+        sourceNote: 'كتاب يوم مع الحبيب ﷺ، للدكتور حسان شمسي باشا والدكتور محمد علي البار.',
+        educationalFeedback: 'ما أجمل أن تتحول تفاصيل يومنا إلى فرص للاقتداء بمن نحب.',
+        reward: { label: 'جوهرة الهدي', color: '#86B69A' },
+        hotspotPosition: { x: 38, y: 71 }
+      },
+      {
+        id: 't3',
+        number: 3,
+        title: 'اسمٌ لم يغب عن القلب',
+        type: 'text',
+        question: 'من هو الصحابي الذي افتقده رسول الله ﷺ وقال عنه: هذا مني وأنا منه؟',
+        options: [],
+        correctAnswers: ['جليبيب', 'سيدنا جليبيب', 'جليبيب رضي الله عنه', 'سيدنا جليبيب رضي الله عنه'],
+        hint: 'كان قليل الذكر بين الناس، لكن رسول الله ﷺ افتقده بعد إحدى الغزوات، ويبدأ اسمه بحرف الجيم.',
+        issueNumber: 195,
+        archiveUrl: 'https://online.fliphtml5.com/fkgfi/plqp/',
+        educationalFeedback: 'افتقد رسول الله ﷺ سيدنا جليبيب رضي الله عنه حين لم يفتقده الآخرون، وقال عنه: هذا مني وأنا منه. قد يغيب اسمكِ عن مجالس الناس، ويعظم قدركِ عند الله.',
+        reward: { label: 'جوهرة الوفاء', color: '#D5B574' },
+        hotspotPosition: { x: 46, y: 66 }
+      },
+      {
+        id: 't4',
+        number: 4,
+        title: 'ألوان الشخصيات',
+        type: 'matching',
+        question: 'وفقاً لكتاب «محاط بالحمقى»، صِلي كل لون بالسمات الشخصية التي يرمز إليها في نموذج الكاتب.',
+        options: [
+          { id: 'red', key: 'الأحمر', value: 'يركز على الإنجاز والنتائج، ويتسم بالثقة والحزم.', badge: '#dc6b6b' },
+          { id: 'yellow', key: 'الأصفر', value: 'اجتماعي ومتفائل، يحب الانفتاح والإبداع.', badge: '#d9a426' },
+          { id: 'green', key: 'الأخضر', value: 'هادئ ومتعاون، يميل إلى الاستقرار والانسجام.', badge: '#6da583' },
+          { id: 'blue', key: 'الأزرق', value: 'تحليلي ودقيق، يهتم بالمنطق والحقائق.', badge: '#3f83b8' }
+        ],
+        correctAnswers: ['red', 'yellow', 'green', 'blue'],
+        hint: 'فكري في الفرق بين من يهتم بالنتائج، ومن يحب العلاقات، ومن يبحث عن الاستقرار، ومن يفضل الدقة.',
+        issueNumber: null,
+        archiveUrl: null,
+        sourceNote: 'كتاب محاط بالحمقى.',
+        educationalFeedback: 'يقدم الكتاب نموذجاً مبسطاً لفهم اختلاف أساليب التواصل والسلوك، لكنه ليس اختباراً نفسياً تشخيصياً أو تصنيفاً علمياً حاسماً للشخصيات.',
+        reward: { label: 'جوهرة الفهم', color: '#DCA5AC' },
+        hotspotPosition: { x: 54, y: 61 }
+      },
+      {
+        id: 't5',
+        number: 5,
+        title: 'شفرة من ماء',
+        type: 'multiselect-waterjet',
+        question: 'أيٌّ من هذه المواد يستطيع الماء قطعها عند استخدام تقنية القص المائي المناسبة؟',
+        options: ['الورق', 'المطاط', 'الرخام', 'الفولاذ'],
+        correctAnswers: ['الورق', 'المطاط', 'الرخام', 'الفولاذ'],
+        hint: 'لا تستهيني بقوة الماء، خصوصاً عندما يستعين بحبيبات معدنية صغيرة!',
+        issueNumber: 147,
+        archiveUrl: 'https://online.fliphtml5.com/fkgfi/mgaa/#p=1',
+        educationalFeedback: 'يمكن أن يصل ضغط الماء في بعض آلات القص المائي إلى 60 ألف PSI، وتُضاف إليه حبيبات العقيق الكاشطة لقطع مواد شديدة الصلابة كالفولاذ. تتيح هذه التقنية قطع مواد متنوعة دون إحداث المنطقة المتأثرة بالحرارة التي قد تنتج عن القطع الحراري.',
+        reward: { label: 'جوهرة الهندسة', color: '#218E92' },
+        hotspotPosition: { x: 42, y: 56 }
+      },
+      {
+        id: 't6',
+        number: 6,
+        title: 'المتهم الخفي',
+        type: 'choice-detective',
+        question: 'قد تتعرق قدماكِ دون أن تصدر عنهما رائحة مزعجة، فمن المسؤول الأساسي عن ظهور تلك الرائحة؟',
+        options: [
+          { label: 'أملاح العرق', icon: '🧂' },
+          { label: 'البكتيريا', icon: '🦠' },
+          { label: 'حرارة القدم', icon: '🌡️' },
+          { label: 'الغدد العرقية', icon: '💧' }
+        ],
+        correctAnswers: ['البكتيريا'],
+        hint: 'المتهم كائن دقيق يعيش على الجلد ولا ترينه بالعين المجردة.',
+        issueNumber: 133,
+        archiveUrl: 'https://online.fliphtml5.com/fkgfi/qtid/#p=1',
+        educationalFeedback: 'تنتج الرائحة عندما تحلل البكتيريا بعض مكونات العرق والجلد، فتتكون مركبات ذات روائح مميزة. ومن جمال الوضوء أنه يجعل العناية بالنظافة جزءاً متكرراً من يوم المسلم.',
+        reward: { label: 'جوهرة التحقيق', color: '#83D1CA' },
+        hotspotPosition: { x: 38, y: 51 }
+      },
+      {
+        id: 't7',
+        number: 7,
+        title: 'لغز الزوايا الأربع',
+        type: 'choice-box',
+        question: 'لو كنتِ صاحبة مصنع لعلب البيتزا، فما الميزة التي ستجعلكِ تفضلين العلبة المربعة على الدائرية؟',
+        options: [
+          'استهلاك كمية أقل من الكرتون دائماً.',
+          'سهولة التصنيع والطي والتكديس.',
+          'توزيع الحرارة بالتساوي داخل العلبة.',
+          'المحافظة على شكل البيتزا الدائري.'
+        ],
+        correctAnswers: ['سهولة التصنيع والطي والتكديس.'],
+        hint: 'أحياناً يكون سر التصميم في المصنع، وليس في المطعم.',
+        issueNumber: 148,
+        archiveUrl: 'https://online.fliphtml5.com/fkgfi/lplu/#p=1',
+        educationalFeedback: 'التصميم الصناعي الناجح يوازن بين الوظيفة والتكلفة وسهولة الإنتاج. حتى علبة البيتزا تحمل وراءها قراراً هندسياً ذكياً.',
+        reward: { label: 'جوهرة التصميم', color: '#D5B574' },
+        hotspotPosition: { x: 45, y: 46 }
+      },
+      {
+        id: 't8',
+        number: 8,
+        title: 'أسرار النبتة العطرية',
+        type: 'matching',
+        botanical: true,
+        question: 'لكل بطاقة سرّ من أسرار إكليل الجبل، صِليها بالمعلومة المناسبة.',
+        options: [
+          { id: 'r1', key: 'الموطن الأصلي', value: 'حوض البحر الأبيض المتوسط' },
+          { id: 'r2', key: 'فروة الرأس', value: 'إمكانات تحفيز نمو الشعر' },
+          { id: 'r3', key: 'الذاكرة', value: 'مجال لأبحاث الوظائف المعرفية' },
+          { id: 'r4', key: 'البشرة', value: 'خصائص مضادة للأكسدة' },
+          { id: 'r5', key: 'البيئة الطبيعية', value: 'التلال الصخرية الجافة' }
+        ],
+        correctAnswers: ['r1', 'r2', 'r3', 'r4', 'r5'],
+        hint: 'نبتة متوسطية تحب التلال الجافة، وتحمل مركبات نباتية يدرس العلماء تأثيراتها على الشعر والذاكرة والبشرة.',
+        issueNumber: 153,
+        archiveUrl: 'https://online.fliphtml5.com/fkgfi/tbxr/#p=1',
+        educationalFeedback: 'يحتوي إكليل الجبل على مركبات مميزة، منها حمض الكارنوسيك وحمض الروزمارينيك، وتُدرس إمكاناتهما الصحية. النتائج البحثية الواعدة لا تعني ثبوت الفعالية العلاجية لدى البشر.',
+        reward: { label: 'جوهرة الطبيعة', color: '#86B69A' },
+        hotspotPosition: { x: 53, y: 42 }
+      },
+      {
+        id: 't9',
+        number: 9,
+        title: 'ميزان الحروف',
+        subtitle: 'ثلاثة أسرار من مخطوطة الفراهيدي',
+        type: 'crossword',
+        question: 'أكملي تقاطع الكلمات الثلاث لاكتشاف أسرار مخطوطة الخليل بن أحمد الفراهيدي.',
+        options: [
+          {
+            id: 'cw1',
+            number: 1,
+            dir: 'أفقي',
+            clue: 'ما العلم الذي ابتكره الخليل بن أحمد الفراهيدي لضبط أوزان الشعر العربي؟',
+            hint: 'علمٌ يُعرض عليه الشعر لمعرفة سلامة أوزانه.',
+            answer: 'العروض',
+            accept: ['العروض'],
+            cells: [[5,0],[5,1],[5,2],[5,3],[5,4],[5,5]]
+          },
+          {
+            id: 'cw2',
+            number: 2,
+            dir: 'عمودي',
+            clue: 'ما المدينة التي عاش فيها الخليل بن أحمد ونُسب إليها نشاطه العلمي في الفقرة؟',
+            hint: 'مدينة عراقية اشتهرت بعلمائها ومدرستها اللغوية.',
+            answer: 'البصرة',
+            accept: ['البصرة'],
+            cells: [[4,1],[5,1],[6,1],[7,1],[8,1],[9,1]]
+          },
+          {
+            id: 'cw3',
+            number: 3,
+            dir: 'عمودي',
+            clue: 'كم بحراً شعرياً وضع الخليل بن أحمد الفراهيدي؟',
+            hint: 'أقل من ستة عشر بحراً ببحر واحد.',
+            answer: 'خمسةعشر',
+            accept: ['خمسةعشر', 'خمسة عشر', '15', '١٥'],
+            cells: [[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2]]
+          }
+        ],
+        correctAnswers: ['cw1', 'cw2', 'cw3'],
+        hint: 'اقرئي تلميح كل سؤال داخل الجدول؛ الحروف المشتركة عند التقاطع تساعدكِ على التأكد.',
+        issueNumber: 187,
+        archiveUrl: 'https://online.fliphtml5.com/fkgfi/qslr/#p=1',
+        educationalFeedback: 'استطاع الخليل بن أحمد الفراهيدي أن يحوّل إيقاع الشعر العربي إلى علم منظم، فوضع علم العروض وخمسة عشر بحراً شعرياً. حين يلتقي الشغف بدقة الملاحظة، قد يولد علمٌ يعيش قروناً بعد صاحبه.',
+        reward: { label: 'جوهرة العروض', color: '#D5B574' },
+        hotspotPosition: { x: 45, y: 38 }
+      }
+    ];
+
+    const FINAL_HOTSPOT = { x: 69, y: 78 };
+
+    // =========================================================================
+    // 3. REUSABLE UI COMPONENTS
+    // =========================================================================
+    const SmartImage = ({ asset, className = '', fallback, lazy = false }) => {
+      const [failed, setFailed] = useState(false);
+      const src = asset?.customUrl || asset?.url;
+
+      useEffect(() => { setFailed(false); }, [src]);
+
+      if (!src || failed) return fallback || null;
+
+      return (
+        <img
+          src={src}
+          alt={asset?.alt || ''}
+          loading={lazy ? 'lazy' : 'eager'}
+          onError={() => setFailed(true)}
+          className={className}
+        />
+      );
+    };
+
+    const LogoBadge = ({ asset, className = '' }) => (
+      <SmartImage
+        asset={asset}
+        className={`h-12 w-auto mx-auto object-contain ${className}`}
+        fallback={
+          <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF9ED] border-2 border-[#D5B574] shadow-sm mx-auto ${className}`}>
+            <span className="text-sm font-extrabold text-[#795537]">مجلة زادي</span>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-[#218E92] text-[#FFF9ED] font-bold">200</span>
+          </div>
+        }
+      />
+    );
+
+    const ConfettiBurst = ({ active }) => {
+      const pieces = useMemo(() => {
+        const colors = ['#D5B574', '#218E92', '#83D1CA', '#86B69A', '#DCA5AC', '#FFF9ED'];
+        return Array.from({ length: 28 }).map((_, i) => ({
+          id: i,
+          left: `${Math.random() * 100}%`,
+          color: colors[i % colors.length],
+          delay: `${Math.random() * 0.45}s`,
+          duration: `${2 + Math.random() * 1.4}s`,
+          size: `${6 + Math.random() * 6}px`
+        }));
+      }, []);
+
+      if (!active) return null;
+      return (
+        <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+          {pieces.map(p => (
+            <div
+              key={p.id}
+              className="confetti-piece rounded-sm"
+              style={{
+                left: p.left,
+                backgroundColor: p.color,
+                width: p.size,
+                height: p.size,
+                animationDelay: p.delay,
+                animationDuration: p.duration
+              }}
+            />
+          ))}
+        </div>
+      );
+    };
+
+    const GemReward = ({ color = '#218E92', size = 20, collected = true }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" className="inline-block shrink-0" aria-hidden="true">
+        <polygon
+          points="12,2 21,9 17,21 7,21 3,9"
+          fill={collected ? color : '#e5dcc8'}
+          stroke={collected ? '#FFF9ED' : '#b8a586'}
+          strokeWidth="1.6"
+        />
+        {collected && <polygon points="12,2 17,9 12,15 7,9" fill="rgba(255,255,255,0.32)" />}
+      </svg>
+    );
+
+    const TreasureBag = ({ completedIds, challenges, onOpenAssets, onAskReset }) => {
+      const count = completedIds.length;
+      const total = challenges.length;
+      const pct = total ? Math.round((count / total) * 100) : 0;
+
+      return (
+        <header className="w-full px-3 py-2.5 bg-[#FFF9ED]/92 backdrop-blur-md border-b-2 border-[#D5B574] flex flex-wrap items-center justify-between gap-2 z-20">
+          <div className="flex items-center gap-2">
+            <div className="w-9 h-9 rounded-xl bg-[#218E92] text-[#FFF9ED] border border-[#D5B574] flex items-center justify-center shadow-sm">
+              <GemReward color="#83D1CA" size={20} />
+            </div>
+            <div>
+              <div className="text-xs font-extrabold text-[#4A321F]">
+                حقيبة الكنوز: اكتشفتِ {toArabicDigits(count)} من {toArabicDigits(total)} كنوز
+              </div>
+              <div className="flex items-center gap-1 mt-1">
+                {challenges.map(ch => (
+                  <GemReward
+                    key={ch.id}
+                    size={13}
+                    color={ch.reward.color}
+                    collected={completedIds.includes(ch.id)}
+                  />
+                ))}
+                <span className="text-[10px] font-bold text-[#218E92] mr-1">{toArabicDigits(pct)}%</span>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={onOpenAssets}
+              title="إدارة الصور"
+              aria-label="إدارة الصور"
+              className="w-9 h-9 rounded-xl btn-ivory text-xs font-bold flex items-center justify-center"
+            >
+              🖼️
+            </button>
+            <button
+              onClick={onAskReset}
+              title="إعادة المغامرة"
+              aria-label="إعادة المغامرة"
+              className="w-9 h-9 rounded-xl btn-ivory text-xs font-bold flex items-center justify-center"
+            >
+              ↺
+            </button>
+          </div>
+        </header>
+      );
+    };
+
+    const ArchiveLink = ({ issueNumber, archiveUrl }) => {
+      if (!issueNumber && !archiveUrl) return null;
+      return (
+        <div className="mt-3 pt-3 border-t border-[#D5B574]/50 flex flex-wrap items-center justify-between gap-2">
+          {issueNumber ? (
+            <span className="text-xs font-bold text-[#795537] bg-[#FFF9ED] px-2.5 py-1 rounded-full border border-[#D5B574] leading-snug max-w-full">
+              من أرشيف مجلة زادي | العدد {toArabicDigits(issueNumber)}
+            </span>
+          ) : <span />}
+          {archiveUrl && (
+            <a
+              href={archiveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-adventure btn-teal px-3.5 py-1.5 rounded-xl text-xs font-bold min-h-[38px]"
+            >
+              رابط الفقرة كاملة
+            </a>
+          )}
+        </div>
+      );
+    };
+
+    const HintBottle = ({ hint }) => {
+      const [open, setOpen] = useState(false);
+      return (
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={() => setOpen(o => !o)}
+            className="btn-adventure btn-ivory px-3.5 py-2 rounded-2xl text-xs font-extrabold"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 3h6M10 3v4l-4 7a4 4 0 003.5 6h5a4 4 0 003.5-6l-4-7V3" stroke="#218E92" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="rgba(131,209,202,0.35)"/>
+              <line x1="9" y1="15" x2="15" y2="15" stroke="#D5B574" strokeWidth="2"/>
+            </svg>
+            <span>قارورة الأسرار</span>
+          </button>
+          {open && (
+            <div className="mt-2 p-3 rounded-2xl bg-[#FFF9ED] border-2 border-[#D5B574] text-xs leading-relaxed text-[#4A321F] animate-pop">
+              <strong className="text-[#218E92] block mb-1">رسالة من القارورة:</strong>
+              {hint}
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    const FeedbackBox = ({ state, educationalFeedback, issueNumber, archiveUrl, reward }) => {
+      if (!state) return null;
+      return (
+        <div
+          className={`mt-4 p-4 rounded-2xl border-2 text-right animate-pop ${
+            state.correct
+              ? 'bg-[#edf7f1] border-[#86B69A] text-[#244734]'
+              : 'bg-[#FFF9ED] border-[#DCA5AC] text-[#4A321F]'
+          }`}
+        >
+          <div className="flex items-center gap-2 font-extrabold text-sm mb-1">
+            {state.correct && <GemReward color={reward?.color} size={18} />}
+            <span>{state.message}</span>
+          </div>
+          {state.correct && (
+            <>
+              <p className="text-xs sm:text-sm leading-relaxed mt-1">{educationalFeedback}</p>
+              <ArchiveLink issueNumber={issueNumber} archiveUrl={archiveUrl} />
+            </>
+          )}
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // 4. GAME COMPONENTS (REUSABLE)
+    // =========================================================================
+    const MultiSelectGame = ({ challenge, isCompleted, onSolve }) => {
+      const isWaterjet = challenge.type === 'multiselect-waterjet';
+      const [selected, setSelected] = useState(isCompleted ? challenge.correctAnswers : []);
+      const [feedback, setFeedback] = useState(
+        isCompleted ? { correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) } : null
+      );
+
+      const toggle = (opt) => {
+        if (feedback?.correct) return;
+        setSelected(prev =>
+          prev.includes(opt) ? prev.filter(x => x !== opt) : [...prev, opt]
+        );
+      };
+
+      const check = () => {
+        const expected = challenge.correctAnswers;
+        const ok = selected.length === expected.length && expected.every(a => selected.includes(a));
+        if (ok) {
+          setFeedback({ correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) });
+          onSolve(challenge.id);
+        } else {
+          setFeedback({ correct: false, message: pickMsg(INCORRECT_FEEDBACK, selected.length) });
+        }
+      };
+
+      const textures = {
+        'الورق': 'repeating-linear-gradient(45deg, #FFF9ED, #FFF9ED 6px, #f2e4c7 6px, #f2e4c7 12px)',
+        'المطاط': 'linear-gradient(135deg, #52525b, #3f3f46)',
+        'الرخام': 'linear-gradient(125deg, #f3f4f6 0%, #d1d5db 48%, #f9fafb 100%)',
+        'الفولاذ': 'linear-gradient(135deg, #94a3b8 0%, #e2e8f0 50%, #64748b 100%)'
+      };
+
+      return (
+        <div>
+          <p className="text-sm sm:text-base font-bold leading-relaxed mb-4">{challenge.question}</p>
+
+          <div className={`grid ${isWaterjet ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'} gap-2.5 mb-4`}>
+            {challenge.options.map(opt => {
+              const active = selected.includes(opt);
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => toggle(opt)}
+                  className={`p-3.5 rounded-2xl border-2 font-extrabold text-sm transition min-h-[54px] flex flex-col items-center justify-center ${
+                    active
+                      ? 'border-[#218E92] bg-[#e6f5f4] text-[#155c5e] shadow-md scale-[1.02]'
+                      : 'border-[#D5B574] bg-[#FFF9ED] text-[#4A321F]'
+                  }`}
+                >
+                  {isWaterjet && (
+                    <span
+                      className="w-full h-5 rounded-md border border-black/10 mb-1.5"
+                      style={{ background: textures[opt] }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{active ? '✓ ' : ''}{opt}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* City Illustration for Treasure 01 */}
+          {!isWaterjet && feedback?.correct && (
+            <div className="mb-3 p-3 rounded-2xl bg-[#FFF9ED] border border-[#D5B574] flex justify-center animate-pop" aria-hidden="true">
+              <svg viewBox="0 0 220 70" className="w-full max-w-[240px] h-auto">
+                <rect x="0" y="62" width="220" height="8" rx="4" fill="#D5B574" />
+                <rect x="20" y="28" width="32" height="34" fill="#218E92" rx="3" />
+                <rect x="60" y="14" width="38" height="48" fill="#795537" rx="3" />
+                <rect x="108" y="22" width="44" height="40" fill="#86B69A" rx="3" />
+                <rect x="160" y="32" width="38" height="30" fill="#218E92" rx="3" />
+                <circle cx="36" cy="40" r="3" fill="#FFDB65" />
+                <circle cx="79" cy="28" r="3" fill="#FFDB65" />
+                <circle cx="79" cy="42" r="3" fill="#FFDB65" />
+                <circle cx="130" cy="36" r="3" fill="#FFDB65" />
+                <circle cx="179" cy="44" r="3" fill="#FFDB65" />
+              </svg>
+            </div>
+          )}
+
+          {/* Waterjet Illustration for Treasure 05 */}
+          {isWaterjet && feedback?.correct && (
+            <div className="mb-3 p-3 rounded-2xl bg-[#e6f5f4] border border-[#218E92] flex justify-center animate-pop" aria-hidden="true">
+              <svg viewBox="0 0 220 70" className="w-full max-w-[240px] h-auto">
+                <rect x="98" y="2" width="24" height="16" rx="3" fill="#4A321F" />
+                <line x1="110" y1="18" x2="110" y2="56" stroke="#218E92" strokeWidth="4" className="water-dash" />
+                <rect x="20" y="50" width="84" height="12" rx="2" fill="#94a3b8" />
+                <rect x="116" y="50" width="84" height="12" rx="2" fill="#94a3b8" />
+              </svg>
+            </div>
+          )}
+
+          {!feedback?.correct && (
+            <button
+              type="button"
+              onClick={check}
+              disabled={selected.length === 0}
+              className="btn-adventure btn-teal w-full rounded-2xl font-extrabold text-sm disabled:opacity-50"
+            >
+              {isWaterjet ? 'شغّلي آلة القص' : 'ابني مدينة النهضة'}
+            </button>
+          )}
+
+          <FeedbackBox
+            state={feedback}
+            educationalFeedback={challenge.educationalFeedback}
+            issueNumber={challenge.issueNumber}
+            archiveUrl={challenge.archiveUrl}
+            reward={challenge.reward}
+          />
+        </div>
+      );
+    };
+
+    const MultipleChoiceGame = ({ challenge, isCompleted, onSolve }) => {
+      const isDetective = challenge.type === 'choice-detective';
+      const isBox = challenge.type === 'choice-box';
+      const [selected, setSelected] = useState(isCompleted ? challenge.correctAnswers[0] : null);
+      const [feedback, setFeedback] = useState(
+        isCompleted ? { correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) } : null
+      );
+
+      const handlePick = (label) => {
+        if (feedback?.correct) return;
+        setSelected(label);
+        if (challenge.correctAnswers.includes(label)) {
+          setFeedback({ correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) });
+          onSolve(challenge.id);
+        } else {
+          setFeedback({ correct: false, message: pickMsg(INCORRECT_FEEDBACK, label.length) });
+        }
+      };
+
+      return (
+        <div>
+          {isDetective && (
+            <div className="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-[#4A321F] text-[#F4E5C5] mb-2">
+              ملف القضية: الرائحة الغامضة
+            </div>
+          )}
+          <p className="text-sm sm:text-base font-bold leading-relaxed mb-4">{challenge.question}</p>
+
+          {isBox && (
+            <div className="mb-4 p-3 rounded-2xl bg-[#FFF9ED] border-2 border-dashed border-[#D5B574] flex justify-center">
+              <svg viewBox="0 0 180 80" className="w-40 h-auto" aria-hidden="true">
+                {feedback?.correct ? (
+                  <>
+                    <rect x="42" y="14" width="96" height="54" rx="4" fill="#d9b77c" stroke="#795537" strokeWidth="2.5" />
+                    <circle cx="90" cy="41" r="21" fill="#F4E5C5" stroke="#c96f4b" strokeWidth="2" />
+                  </>
+                ) : (
+                  <>
+                    <rect x="20" y="22" width="140" height="36" fill="none" stroke="#795537" strokeWidth="2" strokeDasharray="5 3" />
+                    <circle cx="90" cy="40" r="15" fill="#DCA5AC" opacity="0.7" />
+                  </>
+                )}
+              </svg>
+            </div>
+          )}
+
+          <div className={`grid ${isDetective ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5`}>
+            {challenge.options.map((opt, idx) => {
+              const label = typeof opt === 'string' ? opt : opt.label;
+              const icon = typeof opt === 'string' ? null : opt.icon;
+              const isRight = challenge.correctAnswers.includes(label) && feedback?.correct;
+              const isWrong = selected === label && !challenge.correctAnswers.includes(label) && feedback && !feedback.correct;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => handlePick(label)}
+                  className={`relative p-3.5 rounded-2xl border-2 font-bold text-sm transition min-h-[50px] text-right flex items-center gap-2 ${
+                    isRight
+                      ? 'bg-[#edf7f1] border-[#86B69A] text-[#244734]'
+                      : isWrong
+                        ? 'bg-[#fdf0f1] border-[#DCA5AC] text-[#4A321F]'
+                        : 'btn-ivory'
+                  }`}
+                >
+                  {icon && <span className="text-xl">{icon}</span>}
+                  <span className="flex-1">{label}</span>
+                  {isDetective && isRight && (
+                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#218E92] text-[#FFF9ED]">
+                      كُشف السر
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <FeedbackBox
+            state={feedback}
+            educationalFeedback={challenge.educationalFeedback}
+            issueNumber={challenge.issueNumber}
+            archiveUrl={challenge.archiveUrl}
+            reward={challenge.reward}
+          />
+        </div>
+      );
+    };
+
+    const TextAnswerGame = ({ challenge, isCompleted, onSolve }) => {
+      const [val, setVal] = useState(isCompleted ? challenge.correctAnswers[0] : '');
+      const [feedback, setFeedback] = useState(
+        isCompleted ? { correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) } : null
+      );
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (feedback?.correct || !val.trim()) return;
+        const norm = normalizeArabic(val);
+        const ok = challenge.correctAnswers.some(ans => normalizeArabic(ans) === norm);
+        if (ok) {
+          setFeedback({ correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) });
+          onSolve(challenge.id);
+        } else {
+          setFeedback({ correct: false, message: pickMsg(INCORRECT_FEEDBACK, val.length) });
+        }
+      };
+
+      return (
+        <div>
+          <p className="text-sm sm:text-base font-bold leading-relaxed mb-4">{challenge.question}</p>
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <input
+              type="text"
+              value={val}
+              disabled={feedback?.correct}
+              onChange={(e) => setVal(e.target.value)}
+              placeholder="اكتبي اسم الصحابي هنا..."
+              className="w-full p-3.5 rounded-2xl border-2 border-[#D5B574] bg-[#FFF9ED] text-[#4A321F] font-bold text-base focus:border-[#218E92]"
+            />
+            {!feedback?.correct && (
+              <button type="submit" className="btn-adventure btn-teal w-full rounded-2xl font-extrabold text-sm">
+                تحقّقي من الاسم
+              </button>
+            )}
+          </form>
+          <FeedbackBox
+            state={feedback}
+            educationalFeedback={challenge.educationalFeedback}
+            issueNumber={challenge.issueNumber}
+            archiveUrl={challenge.archiveUrl}
+            reward={challenge.reward}
+          />
+        </div>
+      );
+    };
+
+    const MatchingGame = ({ challenge, isCompleted, onSolve }) => {
+      const shuffledValues = useMemo(() => {
+        const arr = [...challenge.options];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }, [challenge.id]);
+
+      const [activeKey, setActiveKey] = useState(null);
+      const [matchedIds, setMatchedIds] = useState(isCompleted ? challenge.options.map(o => o.id) : []);
+      const [feedback, setFeedback] = useState(
+        isCompleted ? { correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) } : null
+      );
+
+      const handleValuePick = (item) => {
+        if (!activeKey || matchedIds.includes(item.id) || feedback?.correct) return;
+        if (activeKey === item.id) {
+          const next = [...matchedIds, item.id];
+          setMatchedIds(next);
+          setActiveKey(null);
+          if (next.length === challenge.options.length) {
+            setFeedback({ correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) });
+            onSolve(challenge.id);
+          } else {
+            setFeedback({ correct: false, message: 'مطابقة صحيحة! أكملي بقية البطاقات.' });
+          }
+        } else {
+          setFeedback({ correct: false, message: pickMsg(INCORRECT_FEEDBACK, item.id.length) });
+          setActiveKey(null);
+        }
+      };
+
+      return (
+        <div>
+          {challenge.botanical && (
+            <div className="flex justify-center mb-2" aria-hidden="true">
+              <svg width="70" height="24" viewBox="0 0 70 24" fill="none">
+                <path d="M5 18 Q35 12 65 8" stroke="#86B69A" strokeWidth="2.5" strokeLinecap="round" />
+                <ellipse cx="20" cy="12" rx="5" ry="2.5" transform="rotate(-25 20 12)" fill="#86B69A" />
+                <ellipse cx="34" cy="10" rx="5" ry="2.5" transform="rotate(-20 34 10)" fill="#86B69A" />
+                <ellipse cx="48" cy="8" rx="5" ry="2.5" transform="rotate(-15 48 8)" fill="#86B69A" />
+              </svg>
+            </div>
+          )}
+          <p className="text-sm sm:text-base font-bold leading-relaxed mb-3">{challenge.question}</p>
+          <p className="text-xs text-[#795537] mb-3">اضغطي على البطاقة اليمنى ثم على ما يناسبها في العمود الأيسر.</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="space-y-2">
+              {challenge.options.map(item => {
+                const done = matchedIds.includes(item.id);
+                const active = activeKey === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled={done}
+                    onClick={() => setActiveKey(active ? null : item.id)}
+                    className={`w-full p-2.5 rounded-xl border-2 text-xs font-extrabold text-right transition min-h-[48px] flex items-center justify-between ${
+                      done
+                        ? 'bg-[#edf7f1] border-[#86B69A] text-[#244734]'
+                        : active
+                          ? 'bg-[#218E92] text-[#FFF9ED] border-[#4A321F]'
+                          : 'bg-[#FFF9ED] border-[#D5B574] text-[#4A321F]'
+                    }`}
+                  >
+                    <span>{item.key}</span>
+                    {done && <span>✓</span>}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="space-y-2">
+              {shuffledValues.map(item => {
+                const done = matchedIds.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled={done || !activeKey}
+                    onClick={() => handleValuePick(item)}
+                    className={`w-full p-2.5 rounded-xl border-2 text-[11px] leading-snug font-bold text-right transition min-h-[48px] ${
+                      done
+                        ? 'bg-[#edf7f1] border-[#86B69A] text-[#244734]'
+                        : activeKey
+                          ? 'bg-[#FFF9ED] border-[#218E92] hover:bg-[#e6f5f4]'
+                          : 'bg-[#FFF9ED]/70 border-[#D5B574]/70 text-[#4A321F]'
+                    }`}
+                  >
+                    {done ? '✓ ' : ''}{item.value}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <FeedbackBox
+            state={feedback}
+            educationalFeedback={challenge.educationalFeedback}
+            issueNumber={challenge.issueNumber}
+            archiveUrl={challenge.archiveUrl}
+            reward={challenge.reward}
+          />
+        </div>
+      );
+    };
+
+    const WordSearchGame = ({ challenge, isCompleted, onSolve }) => {
+      const [foundIds, setFoundIds] = useState(
+        isCompleted ? WORD_SEARCH_WORDS.map(w => w.id) : []
+      );
+      const [startCell, setStartCell] = useState(null);
+      const [feedback, setFeedback] = useState(
+        isCompleted ? { correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) } : null
+      );
+
+      const getCellsInLine = (a, b) => {
+        if (!a || !b) return [];
+        const dr = b[0] - a[0];
+        const dc = b[1] - a[1];
+        if (dr !== 0 && dc !== 0) return [];
+        const steps = Math.max(Math.abs(dr), Math.abs(dc));
+        const sr = dr === 0 ? 0 : dr / steps;
+        const sc = dc === 0 ? 0 : dc / steps;
+        return Array.from({ length: steps + 1 }, (_, i) => [a[0] + i * sr, a[1] + i * sc]);
+      };
+
+      const foundCoordSet = useMemo(() => {
+        const set = new Set();
+        WORD_SEARCH_WORDS.filter(w => foundIds.includes(w.id)).forEach(w => {
+          getCellsInLine(w.start, w.end).forEach(([r, c]) => set.add(`${r}-${c}`));
+        });
+        return set;
+      }, [foundIds]);
+
+      const handleCellTap = (r, c) => {
+        if (feedback?.correct) return;
+        if (!startCell) {
+          setStartCell([r, c]);
+          return;
+        }
+        const match = WORD_SEARCH_WORDS.find(w =>
+          !foundIds.includes(w.id) && (
+            (w.start[0] === startCell[0] && w.start[1] === startCell[1] && w.end[0] === r && w.end[1] === c) ||
+            (w.end[0] === startCell[0] && w.end[1] === startCell[1] && w.start[0] === r && w.start[1] === c)
+          )
+        );
+        setStartCell(null);
+        if (match) {
+          const next = [...foundIds, match.id];
+          setFoundIds(next);
+          if (next.length === WORD_SEARCH_WORDS.length) {
+            setFeedback({ correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) });
+            onSolve(challenge.id);
+          } else {
+            setFeedback({ correct: false, message: `أحسنتِ! وجدتِ كلمة «${match.word}».` });
+          }
+        } else {
+          setFeedback({ correct: false, message: pickMsg(INCORRECT_FEEDBACK, r + c) });
+        }
+      };
+
+      return (
+        <div>
+          <p className="text-sm font-bold leading-relaxed mb-2">{challenge.question}</p>
+          <p className="text-xs text-[#795537] mb-3">اضغطي على أول حرف ثم آخر حرف من كل كلمة.</p>
+
+          <div className="bg-[#FFF9ED] p-2.5 rounded-2xl border-2 border-[#D5B574] mb-3" dir="ltr">
+            <div className="grid grid-cols-7 gap-1">
+              {WORD_SEARCH_GRID.map((row, r) =>
+                row.map((ch, c) => {
+                  const isStart = startCell && startCell[0] === r && startCell[1] === c;
+                  const isFound = foundCoordSet.has(`${r}-${c}`);
+                  return (
+                    <button
+                      key={`${r}-${c}`}
+                      type="button"
+                      onClick={() => handleCellTap(r, c)}
+                      className={`h-10 sm:h-11 rounded-lg font-extrabold text-base border transition ${
+                        isFound
+                          ? 'bg-[#86B69A] text-[#FFF9ED] border-[#5f8f72]'
+                          : isStart
+                            ? 'bg-[#218E92] text-[#FFF9ED] border-[#4A321F]'
+                            : 'bg-white text-[#4A321F] border-[#D5B574]/60'
+                      }`}
+                    >
+                      {ch}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>
+
+          {foundIds.length === WORD_SEARCH_WORDS.length && (
+            <div className="mb-3 p-3 rounded-2xl bg-[#FFF9ED] border-2 border-[#D5B574] text-center animate-pop">
+              <span className="text-xs font-bold text-[#795537] block">العبارة المخفية في الحروف المتبقية:</span>
+              <span className="font-manuscript text-2xl font-bold text-[#218E92]">هدي النبي ﷺ</span>
+            </div>
+          )}
+
+          <div className="space-y-1.5 text-xs">
+            {WORD_SEARCH_WORDS.map(w => {
+              const done = foundIds.includes(w.id);
+              return (
+                <div key={w.id} className={`p-2 rounded-xl border flex justify-between items-center gap-2 ${
+                  done ? 'bg-[#edf7f1] border-[#86B69A] text-[#244734]' : 'bg-[#FFF9ED] border-[#D5B574]/60'
+                }`}>
+                  <span>{w.clue}</span>
+                  <span className="font-extrabold shrink-0">{done ? `✓ ${w.word}` : '؟'}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          <FeedbackBox
+            state={feedback}
+            educationalFeedback={challenge.educationalFeedback}
+            issueNumber={challenge.issueNumber}
+            archiveUrl={challenge.archiveUrl}
+            reward={challenge.reward}
+          />
+        </div>
+      );
+    };
+
+    const CrosswordGame = ({ challenge, isCompleted, onSolve }) => {
+      const [solvedIds, setSolvedIds] = useState(
+        isCompleted ? challenge.options.map(c => c.id) : []
+      );
+      const [activeId, setActiveId] = useState(challenge.options[0].id);
+      const [inputVal, setInputVal] = useState('');
+      const [feedback, setFeedback] = useState(
+        isCompleted ? { correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) } : null
+      );
+
+      // الحروف المساعدة (لا تُحتسب إجابات مكتملة)
+      const hintCells = useMemo(() => new Set([
+        '5-1', // ل (مشترك بين العروض والبصرة)
+        '5-4', // و (الحرف الخامس من العروض)
+        '7-1', // ص (الحرف الرابع من البصرة)
+        '1-2', // خ (الحرف الأول من خمسة عشر)
+        '6-2'  // ش (الحرف السادس من خمسة عشر دون مسافة)
+      ]), []);
+
+      const gridMap = useMemo(() => {
+        const map = {};
+        challenge.options.forEach(item => {
+          item.cells.forEach(([r, c], idx) => {
+            const key = `${r}-${c}`;
+            if (!map[key]) map[key] = { letter: item.answer[idx], owners: [], number: null };
+            map[key].owners.push(item.id);
+            if (idx === 0) map[key].number = item.number;
+          });
+        });
+        return map;
+      }, [challenge.options]);
+
+      const activeItem = challenge.options.find(i => i.id === activeId);
+
+      const handleCheck = (e) => {
+        e.preventDefault();
+        if (!activeItem || solvedIds.includes(activeItem.id)) return;
+        const norm = normalizeArabic(inputVal).replace(/\s+/g, '');
+        const ok = activeItem.accept.some(a => normalizeArabic(a).replace(/\s+/g, '') === norm);
+        if (ok) {
+          const next = [...solvedIds, activeItem.id];
+          setSolvedIds(next);
+          setInputVal('');
+          if (next.length === challenge.options.length) {
+            setFeedback({ correct: true, message: pickMsg(CORRECT_FEEDBACK, challenge.number) });
+            onSolve(challenge.id);
+          } else {
+            const rem = challenge.options.find(o => !next.includes(o.id));
+            if (rem) setActiveId(rem.id);
+            setFeedback({ correct: false, message: 'إجابة صحيحة! أكملي بقية الأسئلة.' });
+          }
+        } else {
+          setFeedback({ correct: false, message: pickMsg(INCORRECT_FEEDBACK, inputVal.length) });
+        }
+      };
+
+      return (
+        <div>
+          <p className="text-xs font-bold text-[#218E92] mb-1">{challenge.subtitle}</p>
+          <p className="text-sm font-bold leading-relaxed mb-1.5">{challenge.question}</p>
+          <p className="text-xs font-semibold text-[#795537] mb-3">
+            تركنا لكِ بعض الحروف لتكون مفاتيح صغيرة تقودكِ إلى الكنز.
+          </p>
+
+          <div className="bg-[#FFF9ED] p-2.5 rounded-2xl border-2 border-[#D5B574] mb-3 overflow-x-auto" dir="rtl">
+            <div className="grid grid-cols-6 gap-1 max-w-[260px] mx-auto">
+              {Array.from({ length: 10 }).map((_, r) =>
+                Array.from({ length: 6 }).map((__, c) => {
+                  const key = `${r}-${c}`;
+                  const info = gridMap[key];
+                  if (!info) return <div key={key} className="h-8" />;
+                  const isSolved = info.owners.some(id => solvedIds.includes(id));
+                  const isHint = hintCells.has(key);
+                  const isActive = info.owners.includes(activeId);
+                  return (
+                    <div
+                      key={key}
+                      onClick={() => setActiveId(info.owners[0])}
+                      className={`relative h-8 rounded border flex items-center justify-center font-extrabold text-sm cursor-pointer ${
+                        isSolved
+                          ? 'bg-[#86B69A] text-[#FFF9ED] border-[#5f8f72]'
+                          : isHint
+                            ? 'bg-[#f4e5c5] text-[#795537] border-[#D5B574]'
+                            : isActive
+                              ? 'bg-[#f4e2b8] border-[#218E92] text-[#4A321F]'
+                              : 'bg-white border-[#D5B574] text-[#4A321F]'
+                      }`}
+                    >
+                      {info.number && (
+                        <span className="absolute top-0 right-0.5 text-[8px] leading-none opacity-75">
+                          {toArabicDigits(info.number)}
+                        </span>
+                      )}
+                      {isSolved || isHint ? info.letter : ''}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-1.5 mb-3">
+            {challenge.options.map(item => {
+              const done = solvedIds.includes(item.id);
+              const active = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveId(item.id)}
+                  className={`w-full p-2.5 rounded-xl border-2 text-right text-xs font-bold transition ${
+                    done
+                      ? 'bg-[#edf7f1] border-[#86B69A] text-[#244734]'
+                      : active
+                        ? 'bg-[#e6f5f4] border-[#218E92] text-[#155c5e]'
+                        : 'bg-[#FFF9ED] border-[#D5B574]/70 text-[#4A321F]'
+                  }`}
+                >
+                  <span className="font-extrabold">{toArabicDigits(item.number)} ({item.dir}):</span> {item.clue} {done ? '✓' : ''}
+                </button>
+              );
+            })}
+          </div>
+
+          {!feedback?.correct && activeItem && !solvedIds.includes(activeItem.id) && (
+            <form onSubmit={handleCheck} className="flex gap-2">
+              <input
+                type="text"
+                value={inputVal}
+                onChange={(e) => setInputVal(e.target.value)}
+                placeholder={`إجابة رقم ${toArabicDigits(activeItem.number)}...`}
+                className="flex-1 p-3 rounded-xl border-2 border-[#D5B574] bg-[#FFF9ED] font-bold text-sm"
+              />
+              <button type="submit" className="btn-adventure btn-teal px-4 rounded-xl text-xs font-extrabold">
+                تحقّقي
+              </button>
+            </form>
+          )}
+
+          <FeedbackBox
+            state={feedback}
+            educationalFeedback={challenge.educationalFeedback}
+            issueNumber={challenge.issueNumber}
+            archiveUrl={challenge.archiveUrl}
+            reward={challenge.reward}
+          />
+        </div>
+      );
+    };
+
+    // =========================================================================
+    // 5. MAIN SCREENS
+    // =========================================================================
+    const WelcomeScreen = ({ assetLogo, onStart }) => (
+      <section className="flex-1 flex flex-col items-center justify-center p-5 text-center animate-pop">
+        <div className="parchment-card rounded-3xl p-6 max-w-md w-full">
+          <LogoBadge asset={assetLogo} className="mb-4" />
+          <div className="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-[#218E92]/15 text-[#218E92] border border-[#218E92]/30 mb-3">
+            200 عدد من المعرفة والإلهام
+          </div>
+          <h1 className="text-4xl font-extrabold text-[#4A321F] mb-1">جزيرة الكنز</h1>
+          <p className="font-manuscript text-2xl font-bold text-[#795537] mb-4">
+            رحلة في أرشيف مجلة زادي
+          </p>
+          <p className="text-sm leading-relaxed text-[#4A321F] mb-6 font-semibold">
+            «بين صفحات الأمس تختبئ كنوز من المعرفة، وحكايات تستحق أن تُكتشف من جديد... احملي حقيبة كنوزكِ، وانطلقي في رحلة عبر أرشيف زادي!»
+          </p>
+          <button
+            type="button"
+            onClick={onStart}
+            className="btn-adventure btn-teal w-full rounded-2xl text-lg font-extrabold py-3"
+          >
+            لتبدأ المغامرة
+          </button>
+        </div>
+      </section>
+    );
+
+    const TreasureMarker = ({ challenge, state, onClick }) => (
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={`كنز رقم ${challenge.number}`}
+        style={{
+          left: `${challenge.hotspotPosition.x}%`,
+          top: `${challenge.hotspotPosition.y}%`,
+          transform: 'translate(-50%, -50%)'
+        }}
+        className={`absolute w-11 h-11 rounded-full border-2 font-extrabold text-sm flex items-center justify-center transition z-10 ${
+          state === 'completed'
+            ? 'bg-[#86B69A] border-[#FFF9ED] text-[#FFF9ED] shadow-md'
+            : state === 'active'
+              ? 'bg-[#D5B574] border-[#FFF9ED] text-[#4A321F] animate-marker-glow'
+              : 'bg-[#795537] border-[#D5B574] text-[#FFF9ED] shadow-lg'
+        }`}
+      >
+        {state === 'completed' ? (
+          <GemReward color="#83D1CA" size={20} />
+        ) : (
+          toArabicDigits(challenge.number)
+        )}
+      </button>
+    );
+
+    const TreasureMap = ({ mapAsset, challenges, completedIds, onSelectChallenge, onOpenFinal }) => {
+      const allDone = completedIds.length === challenges.length;
+
+      return (
+        <section className="flex-1 flex flex-col items-center justify-center p-3 sm:p-5 animate-pop">
+          <div className="relative w-full max-w-[430px] aspect-[9/16] rounded-3xl overflow-hidden border-4 border-[#D5B574] shadow-2xl bg-[#218E92]">
+            <SmartImage
+              asset={mapAsset}
+              className="w-full h-full object-cover"
+              fallback={
+                <div className="w-full h-full relative flex flex-col justify-between p-5"
+                  style={{
+                    background: 'radial-gradient(circle at 50% 45%, #FFF9ED 0%, #F4E5C5 62%, #d8c08d 100%)'
+                  }}>
+                  <div className="text-center border-b-2 border-[#D5B574]/60 pb-2">
+                    <h2 className="font-manuscript text-3xl font-bold text-[#4A321F]">جزيرة الكنز</h2>
+                    <p className="text-xs font-bold text-[#795537]">رحلة في أرشيف مجلة زادي</p>
+                  </div>
+                  <svg viewBox="0 0 300 480" className="absolute inset-0 w-full h-full pointer-events-none opacity-45">
+                    <path d="M72 365 Q140 330 210 300 T165 250 T95 230 T150 160 T220 140 T155 100"
+                      fill="none" stroke="#795537" strokeWidth="4" strokeDasharray="8 8" strokeLinecap="round" />
+                  </svg>
+                  <div className="text-center text-[11px] font-bold text-[#795537]/80">
+                    يمكنكِ رفع صورة الخريطة من أيقونة 🖼️ بالأعلى
+                  </div>
+                </div>
+              }
+            />
+
+            {challenges.map(ch => (
+              <TreasureMarker
+                key={ch.id}
+                challenge={ch}
+                state={completedIds.includes(ch.id) ? 'completed' : 'active'}
+                onClick={() => onSelectChallenge(ch)}
+              />
+            ))}
+
+            {/* Grand Final Chest Marker 200 */}
+            <button
+              type="button"
+              onClick={allDone ? onOpenFinal : undefined}
+              disabled={!allDone}
+              style={{
+                left: `${FINAL_HOTSPOT.x}%`,
+                top: `${FINAL_HOTSPOT.y}%`,
+                transform: 'translate(-50%, -50%)'
+              }}
+              className={`absolute px-3 py-1.5 rounded-2xl border-2 font-extrabold text-xs shadow-xl z-10 flex items-center gap-1 ${
+                allDone
+                  ? 'bg-[#D5B574] border-[#FFF9ED] text-[#4A321F] animate-marker-glow cursor-pointer'
+                  : 'bg-[#4A321F]/90 border-[#D5B574]/70 text-[#F4E5C5]/80 cursor-not-allowed'
+              }`}
+            >
+              <span>{allDone ? '✨' : '🔒'}</span>
+              <span>200</span>
+            </button>
+          </div>
+
+          {allDone && (
+            <div className="mt-4 w-full max-w-[430px] text-center parchment-card rounded-2xl p-4 animate-pop">
+              <p className="font-extrabold text-[#4A321F] mb-2">لقد اكتملت حقيبة الكنوز!</p>
+              <button
+                type="button"
+                onClick={onOpenFinal}
+                className="btn-adventure btn-gold w-full rounded-2xl font-extrabold"
+              >
+                افتحي كنز المئتين
+              </button>
+            </div>
+          )}
+        </section>
+      );
+    };
+
+    const ChallengeModal = ({ challenge, isCompleted, onSolve, onClose }) => {
+      const renderGame = () => {
+        const common = { challenge, isCompleted, onSolve };
+        switch (challenge.type) {
+          case 'multiselect-bricks':
+          case 'multiselect-waterjet':
+            return <MultiSelectGame {...common} />;
+          case 'choice-detective':
+          case 'choice-box':
+            return <MultipleChoiceGame {...common} />;
+          case 'text':
+            return <TextAnswerGame {...common} />;
+          case 'matching':
+            return <MatchingGame {...common} />;
+          case 'wordsearch':
+            return <WordSearchGame {...common} />;
+          case 'crossword':
+            return <CrosswordGame {...common} />;
+          default:
+            return null;
+        }
+      };
+
+      return (
+        <div className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+          <div className="parchment-card rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 animate-pop">
+            <div className="flex items-start justify-between gap-2 pb-3 mb-3 border-b border-[#D5B574]/60">
+              <div>
+                <span className="text-[11px] font-bold text-[#218E92]">
+                  كنز رقم {toArabicDigits(challenge.number)}
+                </span>
+                <h2 className="text-xl font-extrabold text-[#4A321F]">{challenge.title}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-adventure btn-ivory px-3 py-1.5 rounded-xl text-xs font-extrabold min-h-[38px]"
+              >
+                العودة إلى الخريطة
+              </button>
+            </div>
+
+            {renderGame()}
+
+            <HintBottle hint={challenge.hint} />
+          </div>
+        </div>
+      );
+    };
+
+    const FinalCelebration = ({ finalAsset, logoAsset, challenges, onBackToMap, onReset }) => (
+      <section className="flex-1 flex flex-col items-center justify-center p-4 animate-pop">
+        <div className="parchment-card rounded-3xl max-w-lg w-full overflow-hidden text-center">
+          <div className="relative h-64 bg-[#218E92]">
+            <SmartImage
+              asset={finalAsset}
+              lazy
+              className="w-full h-full object-cover"
+              fallback={
+                <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#218E92] via-[#83D1CA] to-[#D5B574] text-[#FFF9ED] p-4">
+                  <span className="text-5xl mb-2">💎</span>
+                  <span className="font-manuscript text-4xl font-bold">200</span>
+                </div>
+              }
+            />
+          </div>
+          <div className="p-6">
+            <LogoBadge asset={logoAsset} className="mb-3" />
+            <h2 className="text-3xl font-extrabold text-[#4A321F] mb-1">وجدتِ الكنز!</h2>
+            <p className="font-manuscript text-2xl font-bold text-[#218E92] mb-3">
+              200 عدد... وما زالت الحكاية تُكتب
+            </p>
+            <p className="text-sm leading-relaxed text-[#4A321F] mb-3">
+              لم يكن الكنز ذهباً مخبأً في صندوق، بل معرفة اكتسبتِها، ودهشة عشتِها، وصفحات من زادي عادت إلى الحياة باكتشافكِ لها. شكراً لأنكِ كنتِ جزءاً من هذه الرحلة، ومن حكاية المعرفة التي نكتبها معاً.
+            </p>
+            <p className="text-xs font-bold text-[#795537] mb-4">
+              إلى كنوز جديدة، وحكايات أجمل، ومئتين أخرى من المعرفة والإلهام.
+            </p>
+            <div className="flex justify-center flex-wrap gap-2 mb-5">
+              {challenges.map(ch => (
+                <span key={ch.id} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF9ED] border border-[#D5B574] text-[11px] font-bold">
+                  <GemReward color={ch.reward.color} size={15} />
+                  {ch.reward.label}
+                </span>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <button onClick={onBackToMap} className="btn-adventure btn-teal flex-1 rounded-2xl font-extrabold text-sm">
+                العودة إلى الجزيرة
+              </button>
+              <button onClick={onReset} className="btn-adventure btn-ivory flex-1 rounded-2xl font-extrabold text-sm">
+                إعادة المغامرة
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    // =========================================================================
+    // 6. MAIN APP
+    // =========================================================================
+    function App() {
+      const [screen, setScreen] = useState('welcome'); // welcome | map | final
+      const [assets, setAssets] = useState(DEFAULT_ASSETS);
+      const [completedIds, setCompletedIds] = useState(() => {
+        const saved = safeStorage.get(STORAGE_KEY, []);
+        return Array.isArray(saved)
+          ? saved.filter(id => CHALLENGES.some(c => c.id === id))
+          : [];
+      });
+      const [activeChallenge, setActiveChallenge] = useState(null);
+      const [confetti, setConfetti] = useState(false);
+      const [showAssets, setShowAssets] = useState(false);
+      const [showResetConfirm, setShowResetConfirm] = useState(false);
+
+      useEffect(() => {
+        safeStorage.set(STORAGE_KEY, completedIds);
+      }, [completedIds]);
+
+      const fireConfetti = () => {
+        setConfetti(true);
+        setTimeout(() => setConfetti(false), 3000);
+      };
+
+      const handleSolve = useCallback((id) => {
+        setCompletedIds(prev => (prev.includes(id) ? prev : [...prev, id]));
+        fireConfetti();
+      }, []);
+
+      const handleReset = () => {
+        setCompletedIds([]);
+        setActiveChallenge(null);
+        setShowResetConfirm(false);
+        setScreen('welcome');
+      };
+
+      const updateAssetUrl = (key, url) => {
+        setAssets(prev => ({
+          ...prev,
+          [key]: { ...prev[key], url: url.trim(), customUrl: '' }
+        }));
+      };
+
+      const updateAssetFile = (key, file) => {
+        if (!file) return;
+        const customUrl = URL.createObjectURL(file);
+        setAssets(prev => ({
+          ...prev,
+          [key]: { ...prev[key], customUrl }
+        }));
+      };
+
+      return (
+        <div className="min-h-screen w-full flex flex-col">
+          <ConfettiBurst active={confetti} />
+
+          {screen !== 'welcome' && (
+            <TreasureBag
+              completedIds={completedIds}
+              challenges={CHALLENGES}
+              onOpenAssets={() => setShowAssets(true)}
+              onAskReset={() => setShowResetConfirm(true)}
+            />
+          )}
+
+          {screen === 'welcome' && (
+            <WelcomeScreen assetLogo={assets.ZADI_LOGO} onStart={() => setScreen('map')} />
+          )}
+
+          {screen === 'map' && (
+            <TreasureMap
+              mapAsset={assets.MAP_IMAGE}
+              challenges={CHALLENGES}
+              completedIds={completedIds}
+              onSelectChallenge={(ch) => setActiveChallenge(ch)}
+              onOpenFinal={() => { setScreen('final'); fireConfetti(); }}
+            />
+          )}
+
+          {screen === 'final' && (
+            <FinalCelebration
+              finalAsset={assets.FINAL_TREASURE_IMAGE}
+              logoAsset={assets.ZADI_LOGO}
+              challenges={CHALLENGES}
+              onBackToMap={() => setScreen('map')}
+              onReset={() => setShowResetConfirm(true)}
+            />
+          )}
+
+          {activeChallenge && (
+            <ChallengeModal
+              challenge={activeChallenge}
+              isCompleted={completedIds.includes(activeChallenge.id)}
+              onSolve={handleSolve}
+              onClose={() => setActiveChallenge(null)}
+            />
+          )}
+
+          {showAssets && (
+            <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+              <div className="parchment-card rounded-3xl max-w-md w-full p-5 max-h-[90vh] overflow-y-auto">
+                <div className="flex justify-between items-center mb-3">
+                  <h3 className="font-extrabold text-base text-[#4A321F]">إدارة الأصول البصرية</h3>
+                  <button onClick={() => setShowAssets(false)} className="w-8 h-8 rounded-full bg-white font-bold">×</button>
+                </div>
+                <div className="space-y-3 text-xs">
+                  {Object.values(assets).map(a => (
+                    <div key={a.key} className="p-3 rounded-2xl bg-[#FFF9ED] border border-[#D5B574]">
+                      <div className="font-extrabold mb-1.5">{a.label}</div>
+                      <input
+                        type="url"
+                        value={a.url}
+                        onChange={(e) => updateAssetUrl(a.key, e.target.value)}
+                        placeholder="رابط الصورة (https://...)"
+                        className="w-full p-2 rounded-lg border border-[#D5B574] mb-1.5 bg-white"
+                      />
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => updateAssetFile(a.key, e.target.files?.[0])}
+                        className="w-full text-[11px]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {showResetConfirm && (
+            <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+              <div className="parchment-card rounded-3xl max-w-xs w-full p-5 text-center">
+                <p className="font-bold text-sm text-[#4A321F] mb-4">
+                  هل ترغبين في إعادة المغامرة من البداية؟ سيتم مسح الجواهر المحفوظة.
+                </p>
+                <div className="flex gap-2">
+                  <button onClick={handleReset} className="btn-adventure btn-teal flex-1 rounded-xl text-sm font-bold">
+                    نعم، أعيدي
+                  </button>
+                  <button onClick={() => setShowResetConfirm(false)} className="btn-adventure btn-ivory flex-1 rounded-xl text-sm font-bold">
+                    إلغاء
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
